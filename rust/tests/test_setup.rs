@@ -693,7 +693,12 @@ fn readme_reports_the_slice_five_standing() {
     // line, which read built and in review while
     // Round 38 was built, until the Round 38 closure
     // landed slice 39 and the count returned to zero.
-    assert_eq!(text.matches("built and in review").count(), 0);
+    // It stands at one again as the named mechanical
+    // consequence of the slice 40 status
+    // line, which reads built and in review while
+    // Round 39 is built, until the Round 39 closure
+    // lands slice 40 and the count returns to zero.
+    assert_eq!(text.matches("built and in review").count(), 1);
     // The count stands at forty, not thirty nine, as a mechanical
     // consequence of the Round 38 closure. The slice 39 line
     // now also reads has landed, beside the port status
@@ -3834,6 +3839,40 @@ fn readme_reports_the_round_thirty_eight_status() {
 fn contract_carries_the_round_thirty_eight_obligations() {
     let text = read("CONTRACT.md");
     for number in 77..=78 {
+        let heading = format!("### MY-{number}");
+        assert!(text.contains(&heading), "missing {heading}");
+    }
+}
+
+#[test]
+fn readme_reports_the_round_thirty_nine_status() {
+    let text = read("README.md");
+    let standing = "- Contract, MY-79 and MY-80 stand in full form in \
+        CONTRACT.md. Their standing is not claimed here, as Round 39 \
+        has not closed.";
+    assert!(carries_line(&text, standing));
+    let expected = "- Slice 40 is built and in review. It carries the \
+        bounded scans of MY-79, the fellows, matched, and returns \
+        readings of the chain family standing restated on the bounded \
+        tests of the inversion lists with no line, figure, refusal, or \
+        branch of any reading moving, the scan record and the three \
+        pins of MY-80, and no new command and no new reading and no \
+        repair amendment stands in the slice.";
+    assert!(carries_line(&text, expected));
+    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    // The number FIX-MY-18 stands unspent, as the Round 13
+    // section of the contract records. No repair amendment
+    // stands in the Round 39 section, and no negative stands
+    // for the free number FIX-MY-27, which a later round may
+    // spend, as the Round 29 slice's second repair taught.
+    let contract = read("CONTRACT.md");
+    assert!(!contract.contains("### FIX-MY-18"));
+}
+
+#[test]
+fn contract_carries_the_round_thirty_nine_obligations() {
+    let text = read("CONTRACT.md");
+    for number in 79..=80 {
         let heading = format!("### MY-{number}");
         assert!(text.contains(&heading), "missing {heading}");
     }

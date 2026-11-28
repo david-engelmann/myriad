@@ -693,3 +693,47 @@ fn the_sections_hold_the_matched_lines_in_entry_order() {
         assert_eq!(entries, by_label.len());
     }
 }
+
+/// The staggered chain of the scan record, six
+/// atlases over five labels, the standings of the
+/// labels standing staggered over the chain, alpha
+/// standing at atlases 1, 4, and 6, beta at atlases 1
+/// and 2, gamma at atlases 2 and 4, delta at atlases
+/// 4, 5, and 6, and echo at atlas 6 alone, the third
+/// atlas standing empty.
+fn staggered() -> Lineage {
+    Lineage {
+        atlases: vec![
+            atlas("First", &["alpha", "beta"]),
+            atlas("Second", &["beta", "gamma"]),
+            atlas("Third", &[]),
+            atlas("Fourth", &["gamma", "delta", "alpha"]),
+            atlas("Fifth", &["delta"]),
+            atlas("Sixth", &["alpha", "echo", "delta"]),
+        ],
+    }
+}
+
+#[test]
+fn a_staggered_chain_renders_its_matched_whole() {
+    let lines = render_matched(&staggered()).expect("the chain reads");
+    assert_eq!(
+        lines,
+        strings(&[
+            "step 1",
+            "entry beta, first stood at atlas 1, last stood at atlas 2, \
+             stands in 2 atlases, does not stand at the close",
+            "step 2",
+            "step 3",
+            "step 4",
+            "entry delta, first stood at atlas 4, last stood at atlas 6, \
+             stands in 3 atlases, stands at the close",
+            "step 5",
+            "entry delta, first stood at atlas 4, last stood at atlas 6, \
+             stands in 3 atlases, stands at the close",
+            "matched counts, step 1 matched 1, step 2 matched 0, \
+             step 3 matched 0, step 4 matched 1, step 5 matched 1, \
+             entries matched 2, entries 5, steps 5",
+        ])
+    );
+}
