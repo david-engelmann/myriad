@@ -727,3 +727,40 @@ fn a_scattered_chain_renders_its_returns_whole() {
         ])
     );
 }
+
+/// The staggered chain of the scan record, six
+/// atlases over five labels, the standings of the
+/// labels standing staggered over the chain, alpha
+/// standing at atlases 1, 4, and 6, beta at atlases 1
+/// and 2, gamma at atlases 2 and 4, delta at atlases
+/// 4, 5, and 6, and echo at atlas 6 alone, the third
+/// atlas standing empty.
+fn staggered() -> Lineage {
+    Lineage {
+        atlases: vec![
+            atlas("First", vec![plain("alpha"), plain("beta")]),
+            atlas("Second", vec![plain("beta"), plain("gamma")]),
+            atlas("Third", vec![]),
+            atlas(
+                "Fourth",
+                vec![plain("gamma"), plain("delta"), plain("alpha")],
+            ),
+            atlas("Fifth", vec![plain("delta")]),
+            atlas("Sixth", vec![plain("alpha"), plain("echo"), plain("delta")]),
+        ],
+    }
+}
+
+#[test]
+fn a_staggered_chain_renders_its_returns_whole() {
+    let lines = render_returns(&staggered()).expect("the chain reads");
+    assert_eq!(
+        lines,
+        strings(&[
+            "entry gamma, returned at step 3, absent 1 atlases",
+            "entry alpha, returned at step 3, absent 2 atlases",
+            "entry alpha, returned at step 5, absent 1 atlases",
+            "returns counts, returns 3, entries returned 2",
+        ])
+    );
+}
