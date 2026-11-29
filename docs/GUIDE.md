@@ -1,6 +1,6 @@
 # Myriad User Guide
 
-Myriad reads structured logs of branching investigations (`explorations`), collections of investigations (`atlases`), and chronological sequences of collections (`lineages`), printing twenty-one deterministic views over open questions, settled findings, ruled-out dead ends, and agent `dibs` claims.
+Myriad is a Rust library and command line tool that reads logs of branching investigations of a question, single investigations, sets of them, and chains of them logged over time, and prints readings over them.
 
 ## Installation
 

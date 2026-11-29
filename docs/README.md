@@ -8,7 +8,7 @@
 
 # Myriad Documentation
 
-Branching multi-agent investigation logs, `dibs` claim maps, multi-question atlases, and temporal lineages.
+Myriad is a Rust library and command line tool that reads logs of branching investigations of a question, single investigations, sets of them, and chains of them logged over time, and prints readings over them.
 
 <p align="center">
   <img alt="myriad terminal demo" src="media/money-shot.gif" width="840">
