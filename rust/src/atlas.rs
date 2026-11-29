@@ -777,10 +777,10 @@ pub fn render_returns(lineage: &Lineage) -> Result<Vec<String>, String> {
                 continue;
             }
             let atlases = &inverted[positions[&entry.label]];
-            if atlases.contains(&target) {
+            if atlases.binary_search(&target).is_ok() {
                 continue;
             }
-            let Some(place) = atlases.iter().position(|&atlas| atlas == target + 1) else {
+            let Ok(place) = atlases.binary_search(&(target + 1)) else {
                 continue;
             };
             if place == 0 {
@@ -1096,7 +1096,7 @@ pub fn render_matched(lineage: &Lineage) -> Result<Vec<String>, String> {
                 continue;
             }
             let atlases = &inverted[positions[&entry.label]];
-            if atlases.contains(&(step + 2)) {
+            if atlases.binary_search(&(step + 2)).is_ok() {
                 lines.push(standing_line_of(&entry.label, atlases, total));
                 count += 1;
             }
@@ -1434,12 +1434,12 @@ pub fn render_fellows(lineage: &Lineage) -> Result<Vec<String>, String> {
     let order = first_standing_order(lineage);
     let total = lineage.atlases.len();
     let (_, inverted) = invert_presence(&presence, &order);
-    let mut gatherings: Vec<Vec<usize>> = vec![Vec::new(); total];
+    let mut gatherings: Vec<HashSet<usize>> = vec![HashSet::new(); total];
     for holders in &inverted {
         for &holder in holders {
             for &other in holders {
-                if other != holder && !gatherings[holder - 1].contains(&other) {
-                    gatherings[holder - 1].push(other);
+                if other != holder {
+                    gatherings[holder - 1].insert(other);
                 }
             }
         }

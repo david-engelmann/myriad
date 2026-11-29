@@ -1014,3 +1014,54 @@ fn the_sections_hold_the_fellows_of_the_presence_sections() {
         );
     }
 }
+
+/// The staggered chain of the scan record, six
+/// atlases over five labels, the standings of the
+/// labels standing staggered over the chain, alpha
+/// standing at atlases 1, 4, and 6, beta at atlases 1
+/// and 2, gamma at atlases 2 and 4, delta at atlases
+/// 4, 5, and 6, and echo at atlas 6 alone, the third
+/// atlas standing empty.
+fn staggered() -> Lineage {
+    Lineage {
+        atlases: vec![
+            atlas("First", &["alpha", "beta"]),
+            atlas("Second", &["beta", "gamma"]),
+            atlas("Third", &[]),
+            atlas("Fourth", &["gamma", "delta", "alpha"]),
+            atlas("Fifth", &["delta"]),
+            atlas("Sixth", &["alpha", "echo", "delta"]),
+        ],
+    }
+}
+
+#[test]
+fn a_staggered_chain_renders_its_fellows_whole() {
+    let lines = render_fellows(&staggered()).expect("the chain reads");
+    assert_eq!(
+        lines,
+        strings(&[
+            "atlas 1",
+            "atlas 2",
+            "atlas 4",
+            "atlas 6",
+            "atlas 2",
+            "atlas 1",
+            "atlas 4",
+            "atlas 3",
+            "atlas 4",
+            "atlas 1",
+            "atlas 2",
+            "atlas 5",
+            "atlas 6",
+            "atlas 5",
+            "atlas 4",
+            "atlas 6",
+            "atlas 6",
+            "atlas 1",
+            "atlas 4",
+            "atlas 5",
+            "fellows counts, fellows 14, atlases 6, entries 5",
+        ])
+    );
+}

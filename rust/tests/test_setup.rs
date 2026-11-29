@@ -387,7 +387,7 @@ fn agents_carries_the_canonical_marker() {
 #[test]
 fn readme_states_the_closed_round_count() {
     let text = read("README.md");
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
 }
 
 #[test]
@@ -693,13 +693,18 @@ fn readme_reports_the_slice_five_standing() {
     // line, which read built and in review while
     // Round 38 was built, until the Round 38 closure
     // landed slice 39 and the count returned to zero.
+    // It stands at one again as the named mechanical
+    // consequence of the slice 40 status
+    // line, which read built and in review while
+    // Round 39 was built, until the Round 39 closure
+    // landed slice 40 and the count returned to zero.
     assert_eq!(text.matches("built and in review").count(), 0);
-    // The count stands at forty, not thirty nine, as a mechanical
-    // consequence of the Round 38 closure. The slice 39 line
+    // The count stands at forty one, not forty, as a mechanical
+    // consequence of the Round 39 closure. The slice 40 line
     // now also reads has landed, beside the port status
     // line below, where it read built and in review while
     // the slice stood unmerged.
-    assert_eq!(text.matches("has landed").count(), 40);
+    assert_eq!(text.matches("has landed").count(), 41);
 }
 
 #[test]
@@ -715,7 +720,7 @@ fn readme_reports_the_round_six_status() {
         of its steps, with the winter atlas, its spring successor, and \
         the summer successor and their golden lineage under examples.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
 }
 
 #[test]
@@ -764,7 +769,7 @@ fn readme_reports_the_round_eight_status() {
         golden standing of the winter, spring, and summer chain \
         under examples.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
 }
 
 #[test]
@@ -785,7 +790,7 @@ fn readme_reports_the_round_nine_status() {
         quickstart that run and the standing reading of the example \
         chain standing as the captured output of its first screen.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
 }
 
 #[test]
@@ -806,7 +811,7 @@ fn readme_reports_the_round_ten_status() {
         framing of the first screen and this status in the scoped terms \
         of MY-22.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
 }
 
 #[test]
@@ -829,7 +834,7 @@ fn readme_reports_the_round_eleven_status() {
         and summer chain and of the radio investigation chain under \
         examples.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
 }
 
 #[test]
@@ -853,7 +858,7 @@ fn readme_reports_the_round_twelve_status() {
         family, one chain of eight loggings at the stated shapes with \
         the goldens of its five chain readings under examples.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
 }
 
 #[test]
@@ -875,7 +880,7 @@ fn readme_reports_the_round_thirteen_status() {
         fixture family extended with the matched golden and the two \
         measured bands at the stated shapes.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
 }
 
 #[test]
@@ -896,7 +901,7 @@ fn readme_reports_the_round_fourteen_status() {
         doc head, and the generated fixture family extended with the \
         runs golden and its relations at the stated shapes.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
 }
 
 #[test]
@@ -917,7 +922,7 @@ fn readme_reports_the_round_fifteen_status() {
         readings, and the generated fixture family extended with the \
         presence golden and its relations at the stated shapes.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
 }
 
 #[test]
@@ -938,7 +943,7 @@ fn readme_reports_the_round_sixteen_status() {
         readings, and the generated fixture family extended with the \
         standings golden and its relations at the stated shapes.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent, as the Round 13
     // section of the contract records and the Round 16
     // ratification holds, the version 2 amendment deferred.
@@ -965,7 +970,7 @@ fn readme_reports_the_round_seventeen_status() {
         with the company golden and its relations at the stated \
         shapes.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent, as the Round 13
     // section of the contract records and the Round 17
     // ratification holds, the version 2 amendment deferred.
@@ -993,7 +998,7 @@ fn readme_reports_the_round_eighteen_status() {
         family extended with the sets golden and its relations at \
         the stated shapes.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent, as the Round 13
     // section of the contract records and the Round 18
     // ratification holds, the version 2 amendment deferred.
@@ -1021,7 +1026,7 @@ fn readme_reports_the_round_nineteen_status() {
         extended with the rosters golden and its relations at the \
         stated shapes.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent, as the Round 13
     // section of the contract records and the Round 19
     // ratification holds, the version 2 amendment deferred.
@@ -1044,7 +1049,7 @@ fn readme_reports_the_round_twenty_status() {
         readings, and the generated fixture family extended with the \
         fellows golden and its relations at the stated shapes.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent, as the Round 13
     // section of the contract records and the Round 20
     // ratification holds, the version 2 amendment deferred.
@@ -1073,7 +1078,7 @@ fn readme_reports_the_round_twenty_one_status() {
         the fellows section of the Usage, and no new command and no \
         new reading stands in the slice.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent, as the Round 13
     // section of the contract records and the Round 21
     // ratification holds, the version 2 amendment deferred.
@@ -1106,7 +1111,7 @@ fn readme_reports_the_round_twenty_two_status() {
         record, and no new command and no new reading and no repair \
         amendment stands in the slice.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent and the number
     // FIX-MY-24 stands untaken, as the Round 13 section of
     // the contract records for the one and the Round 22
@@ -1161,7 +1166,7 @@ fn readme_reports_the_round_twenty_three_status() {
         command and no new reading and no repair amendment stands in \
         the slice.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent and the number
     // FIX-MY-24 stands untaken, as the Round 13 section of
     // the contract records for the one and the Round 23
@@ -1218,7 +1223,7 @@ fn readme_reports_the_round_twenty_four_status() {
         MY-50, and no new command and no new reading and no repair \
         amendment stands in the slice.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent and the number
     // FIX-MY-24 stands untaken, as the Round 13 section of
     // the contract records for the one and the Round 24
@@ -1291,7 +1296,7 @@ fn readme_reports_the_round_twenty_five_status() {
         record of MY-52, and no new command and no new reading and no \
         repair amendment stands in the slice.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent and the number
     // FIX-MY-24 stands untaken, as the Round 13 section of
     // the contract records for the one and the Round 25
@@ -1367,7 +1372,7 @@ fn readme_reports_the_round_twenty_six_status() {
         command and no new reading and no repair amendment stands in \
         the slice.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent and the number
     // FIX-MY-24 stands untaken, as the Round 13 section of
     // the contract records for the one and the Round 26
@@ -1460,7 +1465,7 @@ fn readme_reports_the_round_twenty_seven_status() {
         command and no new reading and no repair amendment stands in \
         the slice.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent and the number
     // FIX-MY-24 stands untaken, as the Round 13 section of
     // the contract records for the one and the Round 27
@@ -1567,7 +1572,7 @@ fn readme_reports_the_round_twenty_eight_status() {
         MY-58, and no new command and no new reading and no repair \
         amendment stands in the slice.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent and the number
     // FIX-MY-24 stands untaken, as the Round 13 section of
     // the contract records for the one and the Round 28
@@ -1703,7 +1708,7 @@ fn readme_reports_the_round_twenty_nine_status() {
         fold record of MY-60, and the repair amendment FIX-MY-24, \
         and no new command and no new reading.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent, as the Round 13
     // section of the contract records, and the amendment
     // FIX-MY-24 stands carried in the Round 29 section as
@@ -1827,7 +1832,7 @@ fn readme_reports_the_round_thirty_status() {
         shape pins and the fold record of MY-62, and no new command \
         and no new reading and no repair amendment stands in the slice.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent, as the Round 13
     // section of the contract records. No repair amendment
     // stands in the Round 30 section, and no negative stands
@@ -1977,7 +1982,7 @@ fn readme_reports_the_round_thirty_one_status() {
         record of MY-64, and no new command and no new reading and no \
         repair amendment stands in the slice.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent, as the Round 13
     // section of the contract records. No repair amendment
     // stands in the Round 31 section, and no negative stands
@@ -2128,7 +2133,7 @@ fn readme_reports_the_round_thirty_two_status() {
         and the fold record of MY-66, and no new command and no new \
         reading and no repair amendment stands in the slice.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent, as the Round 13
     // section of the contract records. No repair amendment
     // stands in the Round 32 section, and no negative stands
@@ -2276,7 +2281,7 @@ fn readme_reports_the_round_thirty_three_status() {
         record of MY-68, and no new command and no new reading and no \
         repair amendment stands in the slice.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent, as the Round 13
     // section of the contract records. No repair amendment
     // stands in the Round 33 section, and no negative stands
@@ -2433,7 +2438,7 @@ fn readme_reports_the_round_thirty_four_status() {
         record of MY-70, and no new command and no new reading and no \
         repair amendment stands in the slice.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent, as the Round 13
     // section of the contract records. No repair amendment
     // stands in the Round 34 section, and no negative stands
@@ -2534,7 +2539,7 @@ fn readme_reports_the_round_thirty_five_status() {
         large shape pins of MY-72, and no new command and no new reading \
         and no repair amendment stands in the slice.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent, as the Round 13
     // section of the contract records. No repair amendment
     // stands in the Round 35 section, and no negative stands
@@ -3438,7 +3443,7 @@ fn readme_reports_the_round_thirty_six_status() {
         MY-74, and no new command and no new reading and no repair \
         amendment stands in the slice.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent, as the Round 13
     // section of the contract records. No repair amendment
     // stands in the Round 36 section, and no negative stands
@@ -3628,7 +3633,7 @@ fn readme_reports_the_round_thirty_seven_status() {
         no new command and no new reading and no repair amendment stands \
         in the slice.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent, as the Round 13
     // section of the contract records. No repair amendment
     // stands in the Round 37 section, and no negative stands
@@ -3820,7 +3825,7 @@ fn readme_reports_the_round_thirty_eight_status() {
         MY-78, and no new command and no new reading and no repair \
         amendment stands in the slice.";
     assert!(carries_line(&text, expected));
-    assert!(text.contains("Closed perfection rounds, 38 of 100"));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
     // The number FIX-MY-18 stands unspent, as the Round 13
     // section of the contract records. No repair amendment
     // stands in the Round 38 section, and no negative stands
@@ -3834,6 +3839,237 @@ fn readme_reports_the_round_thirty_eight_status() {
 fn contract_carries_the_round_thirty_eight_obligations() {
     let text = read("CONTRACT.md");
     for number in 77..=78 {
+        let heading = format!("### MY-{number}");
+        assert!(text.contains(&heading), "missing {heading}");
+    }
+}
+
+#[test]
+fn readme_reports_the_round_thirty_nine_status() {
+    let text = read("README.md");
+    let standing = "- Contract, MY-79 and MY-80 met. They stand in full \
+        form in CONTRACT.md, and Round 39 closed on the merged slice 40 \
+        after three reviews, with the bounded scans of MY-79 standing \
+        executed as designed, the three readings of the chain family that \
+        read the inverted lists standing restated on the bounded tests of \
+        those lists, returns reading its two tests as binary searches of \
+        the rising list in place of the linear contains and position scans \
+        with its place read as the search's own answer in place of the \
+        position scan, matched reading its one test as a binary search in \
+        place of the linear contains scan, and fellows gathering its \
+        sharings as a set in the shipped membership form of the company \
+        reading with its section walk testing the set in place of the \
+        gathered vector, the restated module standing byte for byte as the \
+        design's persisted form at 65,770 characters against the shipped \
+        module's 65,797, the diff standing at exactly six lines over the \
+        three seats, and no line, figure, golden, or refusal of any \
+        reading moving, the scan record of MY-80 standing executed whole \
+        at the design desk and re-executed whole at the build's warm-up, \
+        the base tree record standing at 898 passed and 0 failed with its \
+        doctest at 1 passed and 0 failed on its own leg, NB-1 standing as \
+        an identity at 898 passed and 0 failed, its set standing empty and \
+        equal name for name to the design's persisted fall list, NB-2 \
+        standing at 892 passed and 6 failed, its falls standing in the \
+        fellows file alone and its set standing equal name for name, NB-3 \
+        standing at 875 passed and 23 failed, its set standing equal name \
+        for name, NB-4 standing at 870 passed and 28 failed, the widest \
+        set of the six, its set standing equal name for name, NB-5 \
+        standing at 872 passed and 26 failed, its set standing equal name \
+        for name, and NB-6 standing at 878 passed and 20 failed, its set \
+        standing equal name for name, and the stopping rule of MY-80 \
+        standing unfired at every leg, no executed set parting from the \
+        record's set at any seat, the pins standing executed whole at the \
+        design desk, the three pins standing appended over the tree the \
+        round opens from and passing at 56 passed and 0 failed over their \
+        three targets, the pins passing whole over the shipped scans, and \
+        the whole suite over the restated module standing at 901 passed \
+        and 0 failed with its doctest at 1 passed and 0 failed on its own \
+        leg, clippy standing clean and the format check standing clean, \
+        the pins passing whole over the bounded tests, the status splits \
+        standing executed at the design desk and re-executed at the build \
+        in their charged forms at 103 passed and 3 failed over the base \
+        texts, the falls standing at exactly pin 13, pin 14, and the slice \
+        five pin, and 106 passed and 0 failed seated, and the fold record \
+        standing executed at the design desk and re-executed at the build \
+        in its persisted form, the shipped form and the restated form \
+        printing the same line counts and the same hashes at all fifty six \
+        seats over the generated chain and the thin, window, and paired \
+        chains, 48,201 lines in all in both forms, its times standing as \
+        measured on the machines that took them and claimed for no other, \
+        the design desk's shipped fellows reading at the paired chain \
+        standing at 5.956 milliseconds in one run and at 18.548 in another \
+        with the restated form's fellows readings at 2.147 at the thin \
+        chain, 1.230 at the window chain, and 12.230 at the paired chain, \
+        and the build's pair at the paired shape standing at 2.268 \
+        milliseconds shipped against 2.877 restated, inside that box's \
+        noise and reading in the opposite order from the desk's figures at \
+        that shape, no seat of the warm-up resting on a timed figure and \
+        the record's load bearing part standing at the count and hash \
+        equality, the one judgement call of the round standing exercised \
+        in the open at the design and accepted by the owner as written, \
+        the scans trigger's letter naming a shipped chain whose atlas \
+        count makes a scan a cost and no chain file of the tree exceeding \
+        eight atlases where the scans stand at no measurable cost, the \
+        subject standing taken on the family's own large in-process shapes \
+        the suite builds and pins, the paired fellows reading standing at \
+        18.548 milliseconds against every other reading at that shape at \
+        0.446 or below and its growth standing faster than its output at \
+        0.111, 0.404, 5.956, and 23.637 milliseconds over thirty, sixty, \
+        one hundred and twenty, and two hundred and forty atlases, the \
+        restatement standing priced on the bound itself and on no timed \
+        figure of its own, three machinery events standing recorded in the \
+        open in the build record, the first fetch of the ground standing \
+        cut by its own time bound at 109 of 158 files and completed by \
+        idempotent rerun with no file counted twice, the first warm-up \
+        driver standing cut by a runtime kill after the NB-3 leg closed \
+        with the remaining legs standing re-executed under a second driver \
+        and no part run leg counted, and one premise hunt standing \
+        corrected against the files' own text with its figures never \
+        parting, the slice standing built in four single parented commits \
+        in the family's order, contract, build, tests, status, at the \
+        census ladder 899, 899, 899, 902, 902, 902, 904, the generated and \
+        documentation steps standing empty and the manifest step standing \
+        empty in advance, the three pin files already standing named in \
+        the root manifest, the assembled contract standing at 455,876 \
+        characters with its six standing colons unmoved, and the five \
+        copies of the examples census pin standing unmoved at 34, 38, 42, \
+        46, and 50, the spec review approving the slice and the build \
+        record with no findings and one Observation standing against the \
+        design record, the standards review approving the slice with two \
+        Observations, the design record with one Observation, and the \
+        build record with one Observation, the red team approving the \
+        slice with no findings, the design record with one Observation, \
+        and the build record with one Observation, CodeRabbit's \
+        disposition on the slice standing empty with no inline review \
+        comments standing on the pull request, the Observations against \
+        the design record standing at the scans trigger's letter stated by \
+        the spec review and the red team in the same terms, the letter and \
+        the measurement's seats standing side by side in the open at the \
+        design's third and twelfth sections with the owner accepting the \
+        design as written, and at the carried section's heading standing \
+        doubled at its seat in the design report, the shipped contract \
+        carrying it once, stated by the standards review, the Observations \
+        against the slice standing at the fellows seat's variable keeping \
+        its shipped name gatherings for a vector of sets where the company \
+        reading names its sets membership, a judgement call charged to no \
+        seat, and at the staggered builder standing duplicated across the \
+        three pin files in the family's standing per file form, the \
+        species the Round 38 slice standards Observation recorded against \
+        the scattered builder, the Observations against the build record \
+        standing at its prose joining clauses with semicolons at eleven \
+        seats against the family's records form, stated by the standards \
+        review, and at the bench pair of its gate section standing in the \
+        opposite order to the desk's figures at the paired shape, stated \
+        by the red team, both records weight and charged to no seat of the \
+        build's substance, the fresh extraction gate at the slice head \
+        standing executed whole at 903 passed and 0 failed over the all \
+        targets invocation, the census of 904 counting beside it the one \
+        doctest of rust/src/explorations.rs standing outside that \
+        invocation, and this closure's own hunt standing as follows, \
+        cand39-status standing executed as a first execution at its \
+        computed set at 103 passed and 3 failed over the setup target's \
+        one hundred and six tests, its falls standing at exactly \
+        readme_reports_the_round_thirty_nine_status, \
+        contract_carries_the_round_thirty_nine_obligations, and \
+        readme_reports_the_slice_five_standing by assertion alone with no \
+        fault signature beside the set, and the three pins of MY-80 \
+        standing executed under the six edits of NB as first executions \
+        over the slice tree, the edits standing applied to the slice's \
+        atlas module in the restated form, each leg in its own fresh \
+        target directory at the no fail fast posture and each leg's whole \
+        fall set standing at the design's persisted fall list beside the \
+        pins' own falls, NB-1 standing at 903 passed and 0 failed as an \
+        identity in the restated form as in the shipped, its edit standing \
+        vacuous there, the pair test standing dropped by the restatement \
+        itself and the leg standing executed over the module as it stands, \
+        with no pin falling, NB-2 standing at 896 passed and 7 failed with \
+        the fellows pin falling by assertion beside the six persisted \
+        falls of the fellows file, NB-3 standing at 879 passed and 24 \
+        failed with the matched pin falling by assertion, NB-4 standing at \
+        874 passed and 29 failed with the returns pin falling by \
+        assertion, NB-5 standing at 876 passed and 27 failed with the \
+        returns pin falling by assertion, and NB-6 standing at 883 passed \
+        and 20 failed with no pin falling, the matched pin standing under \
+        that edit by the shape's own arithmetic, its count of entries \
+        matched standing at two, the fellows pin standing fallen under \
+        NB-2 alone, the matched pin under NB-3 alone, and the returns pin \
+        under NB-4 and NB-5, exactly as the design computed them, every \
+        leg's enumerated falls standing equal in count to its failed \
+        figure with no fault signature beside any set, one machinery event \
+        of this closure's own ground standing recorded in the open in its \
+        record, the first fetch of the ground standing interrupted by a \
+        service restart at 66 of 158 files and completed by idempotent \
+        rerun with no file counted twice, the further declines standing as \
+        the design record leaves them, a fifteenth reading declined on the \
+        Round 21 grounds with its trigger, the lineage reading's repeated \
+        atlas pass declined at its computed count of fourteen readings \
+        over eight atlases over seven steps, the bounded reverse scan of \
+        the JSON value get declined as already a reverse scan with the \
+        widest shipped object at six fields, the version 2 door deferred \
+        on its executed census over all 158 files with no carrier of \
+        either codepoint standing in the tree, a timing pin declined in \
+        the family's standing form, and the counting path's collection of \
+        a reference vector before count_refs declined below the family's \
+        grain at its widest shipped count of one hundred and twenty \
+        branches, the carried records items of the earlier rounds standing \
+        carried as the errata queue holds them, the Round 35 design \
+        record's tail figure and its MW-5 split, the Round 36 design \
+        record's section 10 letter against its section 12 and its MX \
+        computations, the Round 36 closure record's two Observations, the \
+        Round 37 slice standards Observation at the duplicated counts \
+        accumulation and the duplicated fixture builder, the Round 37 \
+        build record's two Observations, the Round 37 closure record's \
+        standards Observation at the MZ legs' logs cited by their \
+        directory alone, the Round 38 design record's spec Observation at \
+        MY-78's full form summary sentence, the Round 38 slice standards \
+        Observation at the scattered fixture builder, the Round 38 build \
+        record's bench timing Observation, and the Round 38 closure \
+        record's two records weight partings at pin 11's two shipped \
+        literals and at the slice five pin's present form segment, this \
+        round's design adding five machinery events of its own desk to the \
+        open record, the bench target standing unnamed in the shipped \
+        manifest at the first bench invocation, the format check catching \
+        the returns appendix's long line, the first leg batch standing \
+        killed by a runtime restart after the fifth leg with the sixth leg \
+        standing re-executed whole, the bench's timed figures standing as \
+        single measurements on a shared and throttled machine, and the \
+        fold record's total standing first summed at 48,751 with the \
+        bench's shape header lines swept in and corrected to 48,201 by the \
+        per shape recount before the section stood seated anywhere, and \
+        the build's pin 13 literals standing wrapped at continuation \
+        measures of sixty two to sixty three against the family's cap of \
+        sixty six, replaced whole by this closure in the rule's form and \
+        standing as records weight in its record, the census standing at \
+        904 at the slice head and at this closure, the slice standing \
+        merged as pull request 110 with main's tree verified equal to the \
+        slice tree, the closed count's places standing at thirty four in \
+        the setup file as counted at the slice head and one place in the \
+        README, and no repair amendment standing in the round, the number \
+        FIX-MY-27 standing free for a later round to spend, and FIX-MY-18 \
+        standing unspent.";
+    assert!(carries_line(&text, standing));
+    let expected = "- Slice 40 has landed. It carries the bounded scans of \
+        MY-79, the fellows, matched, and returns readings of the chain \
+        family standing restated on the bounded tests of the inversion \
+        lists with no line, figure, refusal, or branch of any reading \
+        moving, the scan record and the three pins of MY-80, and no new \
+        command and no new reading and no repair amendment stands in the \
+        slice.";
+    assert!(carries_line(&text, expected));
+    assert!(text.contains("Closed perfection rounds, 39 of 100"));
+    // The number FIX-MY-18 stands unspent, as the Round 13
+    // section of the contract records. No repair amendment
+    // stands in the Round 39 section, and no negative stands
+    // for the free number FIX-MY-27, which a later round may
+    // spend, as the Round 29 slice's second repair taught.
+    let contract = read("CONTRACT.md");
+    assert!(!contract.contains("### FIX-MY-18"));
+}
+
+#[test]
+fn contract_carries_the_round_thirty_nine_obligations() {
+    let text = read("CONTRACT.md");
+    for number in 79..=80 {
         let heading = format!("### MY-{number}");
         assert!(text.contains(&heading), "missing {heading}");
     }
