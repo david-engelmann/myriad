@@ -576,6 +576,15 @@ pub fn format_counts(counts: &Counts) -> String {
     )
 }
 
+/// Add the counts of one entry into a running total,
+/// the accumulation the atlas readings share.
+pub fn add_counts(counts: &mut Counts, own: &Counts) {
+    counts.total += own.total;
+    counts.open += own.open;
+    counts.taken += own.taken;
+    counts.abandoned += own.abandoned;
+}
+
 /// The refusal a reading returns when a value it prints
 /// holds an unpaired surrogate, naming the field as
 /// PORT-11 states the refusal.

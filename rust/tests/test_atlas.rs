@@ -81,6 +81,59 @@ fn two_entry_atlas() -> Atlas {
     }
 }
 
+fn four_entry_atlas() -> Atlas {
+    let first = Exploration {
+        question: pt("q one"),
+        branches: vec![
+            branch("a", None, "p", "open", None, None, None),
+            branch("b", None, "p2", "open", None, None, None),
+            branch("c", None, "p3", "taken", None, Some("f"), None),
+            branch("d", None, "p4", "abandoned", None, None, Some("r")),
+        ],
+    };
+    let second = Exploration {
+        question: pt("q two"),
+        branches: vec![],
+    };
+    let third = Exploration {
+        question: pt("q three"),
+        branches: vec![
+            branch("e", None, "p5", "taken", None, Some("f2"), None),
+            branch("f", None, "p6", "taken", None, Some("f3"), None),
+            branch("g", None, "p7", "taken", None, Some("f4"), None),
+        ],
+    };
+    let fourth = Exploration {
+        question: pt("q four"),
+        branches: vec![
+            branch("h", None, "p8", "open", None, None, None),
+            branch("i", None, "p9", "abandoned", None, None, Some("r2")),
+            branch("j", None, "p10", "abandoned", None, None, Some("r3")),
+        ],
+    };
+    Atlas {
+        title: pt("the title"),
+        entries: vec![
+            AtlasEntry {
+                label: pt("first"),
+                exploration: first,
+            },
+            AtlasEntry {
+                label: pt("second"),
+                exploration: second,
+            },
+            AtlasEntry {
+                label: pt("third"),
+                exploration: third,
+            },
+            AtlasEntry {
+                label: pt("fourth"),
+                exploration: fourth,
+            },
+        ],
+    }
+}
+
 fn sections_of(lines: &[String]) -> BTreeMap<String, Vec<String>> {
     let mut sections: BTreeMap<String, Vec<String>> = BTreeMap::new();
     let mut current: Option<String> = None;
@@ -939,4 +992,47 @@ fn the_closing_counts_equal_the_entry_sums_and_the_index_agrees() {
     assert_eq!(lines[lines.len() - 1], expected);
     let index = render_index(&atlas).expect("a sound rendering");
     assert_eq!(index[index.len() - 1], expected);
+}
+
+#[test]
+fn the_rendering_of_a_four_entry_atlas_line_for_line() {
+    assert_eq!(
+        render_atlas(&four_entry_atlas()).expect("a sound rendering"),
+        common::strings(&[
+            "atlas, the title",
+            "entry first",
+            "question, q one",
+            "a (open) p",
+            "b (open) p2",
+            "c (taken) p3",
+            "  finding, f",
+            "d (abandoned) p4",
+            "  reason, r",
+            "branches 4, open 2, taken 1, abandoned 1",
+            "unclaimed, branches 4, open 2, taken 1, abandoned 1",
+            "entry second",
+            "question, q two",
+            "branches 0, open 0, taken 0, abandoned 0",
+            "entry third",
+            "question, q three",
+            "e (taken) p5",
+            "  finding, f2",
+            "f (taken) p6",
+            "  finding, f3",
+            "g (taken) p7",
+            "  finding, f4",
+            "branches 3, open 0, taken 3, abandoned 0",
+            "unclaimed, branches 3, open 0, taken 3, abandoned 0",
+            "entry fourth",
+            "question, q four",
+            "h (open) p8",
+            "i (abandoned) p9",
+            "  reason, r2",
+            "j (abandoned) p10",
+            "  reason, r3",
+            "branches 3, open 1, taken 0, abandoned 2",
+            "unclaimed, branches 3, open 1, taken 0, abandoned 2",
+            "atlas counts, entries 4, branches 10, open 3, taken 4, abandoned 3"
+        ])
+    );
 }
