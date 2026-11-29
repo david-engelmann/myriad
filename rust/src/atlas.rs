@@ -33,8 +33,8 @@ use std::collections::{HashMap, HashSet};
 use std::path::Path;
 
 use crate::explorations::{
-    count_by_state, format_counts, load_exploration_data, refuse_exploration_fields, refuse_field,
-    refuse_line_break, refuse_surrogate, Branch, Counts, Exploration, State,
+    add_counts, count_by_state, format_counts, load_exploration_data, refuse_exploration_fields,
+    refuse_field, refuse_line_break, refuse_surrogate, Branch, Counts, Exploration, State,
 };
 use crate::json::{parse_json, JsonValue};
 use crate::pytext::PText;
@@ -339,10 +339,7 @@ pub fn render_atlas(atlas: &Atlas) -> Result<Vec<String>, String> {
         let claims = crate::explorations::render_claims(&entry.exploration)?;
         lines.extend(claims.into_iter().skip(1));
         let own = count_by_state(&entry.exploration);
-        counts.total += own.total;
-        counts.open += own.open;
-        counts.taken += own.taken;
-        counts.abandoned += own.abandoned;
+        add_counts(&mut counts, &own);
     }
     lines.push(format!(
         "atlas counts, entries {}, {}",
@@ -1644,10 +1641,7 @@ pub fn render_index(atlas: &Atlas) -> Result<Vec<String>, String> {
             entry.exploration.question,
             format_counts(&own)
         ));
-        counts.total += own.total;
-        counts.open += own.open;
-        counts.taken += own.taken;
-        counts.abandoned += own.abandoned;
+        add_counts(&mut counts, &own);
     }
     lines.push(format!(
         "atlas counts, entries {}, {}",
