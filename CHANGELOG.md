@@ -23,5 +23,5 @@ The v0.1.0 tag published on 2026-11-07 is a seed tag without release binaries, a
 - Pure Rust loaders and defect validators for version 1 exploration logs, multi question atlases, and chronological atlas lineages.
 - Map, check, claims, and census readings over branching investigations with open, taken, and abandoned branch states plus dibs claim tracking.
 - Three atlas readings covering full atlas rendering, question index summaries, and two atlas structural changelogs.
-- Fourteen temporal chain readings tracking lineage changelogs, returns, standing, absence, arrivals, departures, matched steps, runs, presence, standings, company, sets, rosters, and fellows.
+- Four temporal chain readings tracking lineage, returns, standing, and absence.
 - Cross platform binary surface supporting Linux, macOS, and Windows with terminal width aware help formatting and newline injection fencing.

@@ -32,7 +32,7 @@ Run the fourteen longitudinal chain readings across a chronological atlas lineag
 Help text printed, or valid exploration, atlas, or lineage confirmed and printed (including when stdout closes during final flush with 4097 to 8191 bytes buffered under PORT-13).
 .TP
 \fB1\fR
-Malformed input refused with structured defect lines on stdout, or closed stdout write when 8192 or more bytes sit buffered.
+Malformed input refused with structured defect lines on stdout, or closed stdout write when 8192 or more bytes sit buffered, or when 4097 to 8191 bytes sit buffered ahead of a single line of 8192 bytes or more whose arrival hands them down first.
 .TP
 \fB2\fR
 Unknown subcommand, unrecognized option, or wrong file argument count on stderr.
