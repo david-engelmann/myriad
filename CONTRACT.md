@@ -1262,3 +1262,19 @@ The one line description stands unified at five seats. The description the metad
 ### The Round 40 documentation repairs
 
 No documentation repair stands in the round.
+
+## Round 41 obligations, full form
+
+The forty-first round of the perfection programme. The file reading of the loaders stands folded into one home in the explorations module, and the fold stands proven by its record rather than claimed. No new command and no new reading stands in the round, and no repair amendment stands in the round, and no fold of the documentation kind stands in the round, the storefront fold standing landed at the fortieth round.
+
+### MY-83
+
+The file reading of the loaders stands in one home. The construction that reads the file at a path, matching on the read and on the decoding of the bytes as text and returning no value and the one defect when either fails, stands duplicated at exactly three seats in the shipped tree, in load_atlas_file and in load_lineage_file in the atlas module and in load_exploration_file in the explorations module, each seat standing at the head of its file entry before the text the seat hands to the text entry of its loader. The construction stands seated as one function in the explorations module, in the form the design record of the round persists, returning the text the file holds or the one defect the loaders state for a file, and each of the three loaders calls it at the seat its copy stood at and returns its pair on the defect. No line, figure, defect, or refusal of any loader or reading moves. The three homes the construction stands in are the price of the duplication stated in the open, and any correction to the reading stands owed at three seats until the fold lands.
+
+### MY-84
+
+The record and the pins of the fold. The fold stands proven by a record that loads through each of the three loaders in the shipped form of the library and in its restated form over the inputs the record names, a shipped example file of the loader's own kind, a path that names no file, a file whose bytes are not text, a file whose text is not JSON, and a file whose JSON is not of the loader's shape, and finds the defects and the rendering of the loaded value equal at every seat, the record standing executed at the design desk and re-executed whole at the warm-up of the build. Two pins stand added in the atlas tests, the first holding the read of a file whose bytes are not text through each of the three loaders in turn, each drawing no value and the one defect alone, a seat no standing pin reaches through any loader, and the second holding the read of a path that names no file through the lineage loader and the exploration loader, each drawing no value and the one defect alone, the atlas seat of that shape standing held already by the standing pin of the atlas tests. Six cuts of the construction stand named in the design record of the round as its mutation family, each cut standing executed at the design desk over the shipped form as the round's mutation record and computed pin by pin over the restated form, the computed falls standing charged to the closure of the round as first executions.
+
+### The Round 41 documentation repairs
+
+No documentation repair stands in the round.
