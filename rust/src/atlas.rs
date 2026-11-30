@@ -33,8 +33,9 @@ use std::collections::{HashMap, HashSet};
 use std::path::Path;
 
 use crate::explorations::{
-    add_counts, count_by_state, format_counts, load_exploration_data, refuse_exploration_fields,
-    refuse_field, refuse_line_break, refuse_surrogate, Branch, Counts, Exploration, State,
+    add_counts, count_by_state, format_counts, load_exploration_data, read_file_text,
+    refuse_exploration_fields, refuse_field, refuse_line_break, refuse_surrogate, Branch, Counts,
+    Exploration, State,
 };
 use crate::json::{parse_json, JsonValue};
 use crate::pytext::PText;
@@ -222,12 +223,9 @@ pub fn load_atlas_text(text: &str) -> (Option<Atlas>, Vec<String>) {
 
 /// Read and load one atlas from the file at a path.
 pub fn load_atlas_file(path: &Path) -> (Option<Atlas>, Vec<String>) {
-    let text = match std::fs::read(path) {
-        Ok(bytes) => match String::from_utf8(bytes) {
-            Ok(text) => text,
-            Err(_) => return (None, vec!["file cannot be read".to_string()]),
-        },
-        Err(_) => return (None, vec!["file cannot be read".to_string()]),
+    let text = match read_file_text(path) {
+        Ok(text) => text,
+        Err(defect) => return (None, vec![defect]),
     };
     load_atlas_text(&text)
 }
@@ -276,12 +274,9 @@ pub fn load_lineage_text(text: &str) -> (Option<Lineage>, Vec<String>) {
 
 /// Read and load one lineage from the file at a path.
 pub fn load_lineage_file(path: &Path) -> (Option<Lineage>, Vec<String>) {
-    let text = match std::fs::read(path) {
-        Ok(bytes) => match String::from_utf8(bytes) {
-            Ok(text) => text,
-            Err(_) => return (None, vec!["file cannot be read".to_string()]),
-        },
-        Err(_) => return (None, vec!["file cannot be read".to_string()]),
+    let text = match read_file_text(path) {
+        Ok(text) => text,
+        Err(defect) => return (None, vec![defect]),
     };
     load_lineage_text(&text)
 }
