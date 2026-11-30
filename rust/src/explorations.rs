@@ -526,14 +526,30 @@ pub fn load_exploration_text(text: &str) -> (Option<Exploration>, Vec<String>) {
     }
 }
 
+/// Read the file at a path into text, the one file
+/// reading the loaders share.
+///
+/// The reading matches on the read of the file and then
+/// on the decoding of its bytes as text, and either
+/// failure draws the one defect the loaders state for
+/// a file, so a file that cannot be read and a file
+/// whose bytes are not text draw the same word at
+/// every loader.
+pub(crate) fn read_file_text(path: &Path) -> Result<String, String> {
+    match std::fs::read(path) {
+        Ok(bytes) => match String::from_utf8(bytes) {
+            Ok(text) => Ok(text),
+            Err(_) => Err("file cannot be read".to_string()),
+        },
+        Err(_) => Err("file cannot be read".to_string()),
+    }
+}
+
 /// Read and load one exploration from the file at a path.
 pub fn load_exploration_file(path: &Path) -> (Option<Exploration>, Vec<String>) {
-    let text = match std::fs::read(path) {
-        Ok(bytes) => match String::from_utf8(bytes) {
-            Ok(text) => text,
-            Err(_) => return (None, vec!["file cannot be read".to_string()]),
-        },
-        Err(_) => return (None, vec!["file cannot be read".to_string()]),
+    let text = match read_file_text(path) {
+        Ok(text) => text,
+        Err(defect) => return (None, vec![defect]),
     };
     load_exploration_text(&text)
 }

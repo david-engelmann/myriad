@@ -702,8 +702,14 @@ fn readme_reports_the_slice_five_standing() {
     // consequence of the slice 41 status line, which
     // read built and in review while Round 40 was
     // built, until the Round 40 closure landed slice 41
-    // and the count returned to zero.
-    assert_eq!(text.matches("built and in review").count(), 0);
+    // and the count returned to zero. It stands at one
+    // again as the named mechanical consequence of the
+    // Round 41 standing line, which reads built and in
+    // review while the round's slice stands unmerged,
+    // until the Round 41 closure restates the standing
+    // line to its met form and the count returns to
+    // zero.
+    assert_eq!(text.matches("built and in review").count(), 1);
     // The count stands at forty two, not forty one, as a mechanical
     // consequence of the Round 40 closure. The slice 41 line
     // now also reads has landed, beside the port status
@@ -4288,6 +4294,36 @@ fn readme_reports_the_round_forty_status() {
 fn contract_carries_the_round_forty_obligations() {
     let text = read("CONTRACT.md");
     for number in 81..=82 {
+        let heading = format!("### MY-{number}");
+        assert!(text.contains(&heading), "missing {heading}");
+    }
+}
+
+#[test]
+fn readme_reports_the_round_forty_one_status() {
+    let text = read("README.md");
+    let standing = "- Round 41 stands open. MY-83 seats the file reading \
+        of the loaders in one home in the explorations module and MY-84 \
+        holds its record and its pins. The slice stands built and in \
+        review.";
+    assert!(carries_line(&text, standing));
+    let expected = "- Slice 42 stands open at its design, its subject \
+        standing in the design record of the round.";
+    assert!(carries_line(&text, expected));
+    assert!(text.contains("Closed perfection rounds, 40 of 100"));
+    // The number FIX-MY-18 stands unspent, as the Round 13
+    // section of the contract records. No repair amendment
+    // stands in the Round 41 section, and no negative stands
+    // for the free number FIX-MY-29, which a later round may
+    // spend, as the Round 29 slice's second repair taught.
+    let contract = read("CONTRACT.md");
+    assert!(!contract.contains("### FIX-MY-18"));
+}
+
+#[test]
+fn contract_carries_the_round_forty_one_obligations() {
+    let text = read("CONTRACT.md");
+    for number in 83..=84 {
         let heading = format!("### MY-{number}");
         assert!(text.contains(&heading), "missing {heading}");
     }

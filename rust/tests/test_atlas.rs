@@ -15,9 +15,12 @@ mod common;
 use std::collections::BTreeMap;
 
 use myriad::atlas::{
-    load_atlas_file, load_atlas_text, render_atlas, render_index, Atlas, AtlasEntry,
+    load_atlas_file, load_atlas_text, load_lineage_file, render_atlas, render_index, Atlas,
+    AtlasEntry,
 };
-use myriad::explorations::{count_by_state, render_claims, render_map, Exploration};
+use myriad::explorations::{
+    count_by_state, load_exploration_file, render_claims, render_map, Exploration,
+};
 use myriad::fork::fork_skeleton;
 use myriad::pytext::PText;
 
@@ -1035,4 +1038,31 @@ fn the_rendering_of_a_four_entry_atlas_line_for_line() {
             "atlas counts, entries 4, branches 10, open 3, taken 4, abandoned 3"
         ])
     );
+}
+
+#[test]
+fn a_file_whose_bytes_are_not_text_draws_the_cannot_be_read_defect() {
+    let dir = temp_dir("not-text-file");
+    let path = dir.join("not-text.json");
+    std::fs::write(&path, [0xff, 0xfe, 0xfd]).expect("the pin writes its file");
+    let (found, defects) = load_atlas_file(&path);
+    assert!(found.is_none());
+    assert_eq!(defects, vec!["file cannot be read".to_string()]);
+    let (found, defects) = load_lineage_file(&path);
+    assert!(found.is_none());
+    assert_eq!(defects, vec!["file cannot be read".to_string()]);
+    let (found, defects) = load_exploration_file(&path);
+    assert!(found.is_none());
+    assert_eq!(defects, vec!["file cannot be read".to_string()]);
+}
+
+#[test]
+fn an_unreadable_file_draws_the_cannot_be_read_defect_at_the_other_loaders() {
+    let dir = temp_dir("other-loaders-file");
+    let (found, defects) = load_lineage_file(&dir.join("missing.json"));
+    assert!(found.is_none());
+    assert_eq!(defects, vec!["file cannot be read".to_string()]);
+    let (found, defects) = load_exploration_file(&dir.join("missing.json"));
+    assert!(found.is_none());
+    assert_eq!(defects, vec!["file cannot be read".to_string()]);
 }
