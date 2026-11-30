@@ -7,7 +7,7 @@
 #   bash examples/verify.sh
 #
 # Set MYRIAD to point at another binary.
-set -u
+set -u -o pipefail
 cd "$(dirname "$0")/.."
 bin="${MYRIAD:-./target/release/myriad}"
 if [ ! -x "$bin" ]; then
