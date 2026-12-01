@@ -4,7 +4,21 @@ Myriad is a Rust library and command line tool that reads logs of branching inve
 
 ## Installation
 
-### Prebuilt binary (Linux and macOS)
+### Build from source
+
+Building from a clone is the install path that works today. It needs **Rust `1.87` or newer** (CI runs on `1.91.1`).
+
+```sh
+git clone https://github.com/david-engelmann/myriad.git
+cd myriad
+cargo install --path . --bin myriad --locked
+```
+
+This puts `myriad` in `~/.cargo/bin`. To try it without installing, run `cargo build --release` and call `./target/release/myriad` from the clone.
+
+### Prebuilt binary and Cargo Binstall (after the v0.2.0 release)
+
+The installer script and the `cargo binstall` metadata both fetch release archives. The only published release so far is `v0.1.0`, which carries no binary archives, and the `myriad-atlas` package is not on crates.io yet, so these two routes start working once `v0.2.0` is released.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/david-engelmann/myriad/main/install.sh | sh
@@ -13,20 +27,8 @@ export PATH="$HOME/.local/bin:$PATH"
 
 Pass `--to <DIR>` to install somewhere other than `$HOME/.local/bin`, and ensure the destination directory stands on `PATH`.
 
-### Cargo Binstall
-
 ```sh
 cargo binstall myriad-atlas
-```
-
-### Build from source
-
-Note that `myriad` requires **Rust `1.87` or newer** (CI runs on `1.91.1`).
-
-```sh
-git clone https://github.com/david-engelmann/myriad.git
-cd myriad
-cargo install --path . --bin myriad --locked
 ```
 
 ## 60-Second Walkthrough

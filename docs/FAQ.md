@@ -2,7 +2,7 @@
 
 ## Why is the crates.io package named `myriad-atlas` while the binary is `myriad`?
 
-The bare crate name `myriad` was registered years ago on crates.io by an unrelated library. Publishing the package metadata under `myriad-atlas` allows clean `cargo install myriad-atlas` and `cargo binstall myriad-atlas` installation (with internal gate binaries excluded) while keeping the installed executable named `myriad` and the Rust library target named `myriad`.
+The bare crate name `myriad` was registered years ago on crates.io by an unrelated library. The package metadata uses `myriad-atlas` so that, once the package is published, `cargo install myriad-atlas` and `cargo binstall myriad-atlas` install cleanly (with internal gate binaries excluded) while the installed executable stays `myriad` and the Rust library target stays `myriad`. The package is not on crates.io yet, so build from a clone for now, as the [guide](GUIDE.md#build-from-source) shows.
 
 ## How does Myriad differ from Grandjury and Deadheat?
 

@@ -269,13 +269,14 @@ finish, actual usage 18400 against a last projection of 779294.117647, inside th
 `myriad` ships a root composite `action.yml` so any workflow can install `myriad` onto `PATH` and run a check or reading in two lines of YAML.
 
 ```yaml
-- uses: david-engelmann/myriad@v0.2.0
+- uses: david-engelmann/myriad@main
   with:
+    version: source
     command: check
     target-path: examples/winter-ferry.json
 ```
 
-Leave `command` empty if you want to install `myriad` once and invoke multiple commands in subsequent workflow steps.
+The `v0.2.0` tag is not cut yet, so pin `@main` and build from source with `version: source` until it is. Leave `command` empty if you want to install `myriad` once and invoke multiple commands in subsequent workflow steps.
 
 ## Offline Manual Page (`man/myriad.1`)
 
