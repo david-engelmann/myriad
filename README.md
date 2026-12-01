@@ -51,7 +51,7 @@ standing counts, atlases 3, entries 4, standing at every atlas 2, standing at th
 
 ## Install
 
-Build from source with a current stable Rust toolchain, the install route that works today. The crate is edition 2021, needs Rust 1.87 or newer, and the gate tests on Rust 1.91.1, the toolchain the workflow pins.
+Build from source with a current stable Rust toolchain. This is the install route that works today. The crate is edition 2021, needs Rust 1.87 or newer, and the gate tests on Rust 1.91.1, the toolchain the workflow pins.
 
 ```sh
 git clone https://github.com/david-engelmann/myriad.git
