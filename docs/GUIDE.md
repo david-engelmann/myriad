@@ -14,11 +14,11 @@ cd myriad
 cargo install --path . --bin myriad --locked
 ```
 
-This puts `myriad` in `~/.cargo/bin`. To try it without installing, run `cargo build --release` and call `./target/release/myriad` from the clone.
+By default this puts `myriad` in `~/.cargo/bin` (or `$CARGO_HOME/bin`, or the `--root` or `CARGO_INSTALL_ROOT` directory when one is set). To try it without installing, run `cargo build --release` and call `./target/release/myriad` from the clone.
 
-### Prebuilt binary and Cargo Binstall (after the v0.2.0 release)
+### Prebuilt binary and Cargo Binstall (after the v0.2.0 release and publish)
 
-The installer script and the `cargo binstall` metadata both fetch release archives. The only published release so far is `v0.1.0`, which carries no binary archives, and the `myriad-atlas` package is not on crates.io yet, so these two routes start working once `v0.2.0` is released.
+The installer script and the `cargo binstall` metadata both fetch release archives. The only published release so far is `v0.1.0`, which carries no binary archives, and the `myriad-atlas` package is not on crates.io yet. The installer starts working once `v0.2.0` is released with its archives, and `cargo binstall myriad-atlas` once that release is out and the package is also published to crates.io, since Binstall reads the package metadata from the registry.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/david-engelmann/myriad/main/install.sh | sh
