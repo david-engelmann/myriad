@@ -14,7 +14,7 @@ cd myriad
 cargo install --path . --bin myriad --locked
 ```
 
-By default this puts `myriad` in `~/.cargo/bin` (or `$CARGO_HOME/bin`, or the `--root` or `CARGO_INSTALL_ROOT` directory when one is set). To try it without installing, run `cargo build --release` and call `./target/release/myriad` from the clone.
+By default this puts `myriad` in `~/.cargo/bin` (or `$CARGO_HOME/bin`, or the `bin` folder under the `--root` or `CARGO_INSTALL_ROOT` directory when one is set). To try it without installing, run `cargo build --release` and call `./target/release/myriad` from the clone.
 
 ### Prebuilt binary and Cargo Binstall (after the v0.2.0 release and publish)
 
