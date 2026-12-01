@@ -51,7 +51,17 @@ standing counts, atlases 3, entries 4, standing at every atlas 2, standing at th
 
 ## Install
 
-Install a prebuilt release binary on Linux or macOS, install the `myriad-atlas` package via `cargo binstall`, or build from source (`1.87` or newer).
+Build from source with a current stable Rust toolchain, the install route that works today. The crate is edition 2021, needs Rust 1.87 or newer, and the gate tests on Rust 1.91.1, the toolchain the workflow pins.
+
+```sh
+git clone https://github.com/david-engelmann/myriad.git
+cd myriad
+cargo build --release
+```
+
+The binary stands at target/release/myriad, and the library builds beside it.
+
+The prebuilt installer and `cargo binstall` routes below fetch release archives, and the only release so far is `v0.1.0`, which carries no archives, while the `myriad-atlas` package is not on crates.io yet. The installer works once `v0.2.0` is released with its archives, and `cargo binstall` once that release is out and the package is published.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/david-engelmann/myriad/main/install.sh | sh
@@ -61,16 +71,6 @@ export PATH="$HOME/.local/bin:$PATH"
 ```sh
 cargo binstall myriad-atlas
 ```
-
-Build from source with a current stable Rust toolchain. The crate is edition 2021, and the gate tests on Rust 1.91.1, the toolchain the workflow pins.
-
-```sh
-git clone https://github.com/david-engelmann/myriad.git
-cd myriad
-cargo build --release
-```
-
-The binary stands at target/release/myriad, and the library builds beside it.
 
 <p align="center">
   <picture>
@@ -82,7 +82,7 @@ The binary stands at target/release/myriad, and the library builds beside it.
 
 ## Quickstart
 
-Run the standing reading over the example chain, the winter atlas, its spring successor, and the summer successor. This Quickstart runs the binary a source build leaves at ./target/release/myriad over the example files, so it stands in a checkout of the repo after the build from source of the Install section, the prebuilt installer of that section sufficing for the commands once the binary stands on the path in their place.
+Run the standing reading over the example chain, the winter atlas, its spring successor, and the summer successor. This Quickstart runs the binary a source build leaves at ./target/release/myriad over the example files, so it stands in a checkout of the repo after the build from source of the Install section, and once a prebuilt release exists its binary on the path serves the same commands in their place.
 
 ```sh
 ./target/release/myriad standing examples/winter-spring-summer-lineage.json
@@ -95,6 +95,18 @@ entry harbour lights, first stood at atlas 1, last stood at atlas 3, stands in 2
 entry ice report, first stood at atlas 2, last stood at atlas 2, stands in 1 atlases, does not stand at the close
 standing counts, atlases 3, entries 4, standing at every atlas 2, standing at the close 3
 ```
+
+Every example reading in the repo has a committed golden file. Run `bash examples/verify.sh` after the build to rerun all 57 and compare them byte for byte, and see [examples/README.md](examples/README.md) for the command behind each one.
+
+## Scope and boundaries
+
+| Myriad does | Myriad does not |
+| --- | --- |
+| Read recorded exploration, atlas and lineage JSON files and print readings over them | Run an investigation, call a model or make any network call |
+| Map open, taken and abandoned branches, with claims, findings and reasons | Rank branches, score answers or declare a winner |
+| Diff two atlases and read standings, arrivals, departures and returns across a chain | Poll a panel for an answer, which is [grandjury](https://github.com/david-engelmann/grandjury) |
+| Refuse a malformed file whole, listing every defect before any reading prints | Edit or rewrite the files it reads |
+| Print the same lines for the same file every time | Keep state between runs |
 
 ## Usage
 
@@ -582,6 +594,18 @@ atlas 1
 atlas 2
 fellows counts, fellows 6, atlases 3, entries 4
 ```
+
+## Documentation
+
+| Where | What it covers |
+| --- | --- |
+| [docs/README.md](docs/README.md) | The documentation map |
+| [docs/GUIDE.md](docs/GUIDE.md) | Install routes, a walkthrough and every command |
+| [examples/README.md](examples/README.md) | Every example input, the command behind each golden file, and the recheck script |
+| [FORMATS.md](FORMATS.md) | The exploration, atlas and lineage input formats |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | The processing stages and module map |
+| [docs/FAQ.md](docs/FAQ.md) | Exit codes, the crate name and common questions |
+| [man/myriad.1](man/myriad.1) | The offline manual page |
 
 ## Status
 
