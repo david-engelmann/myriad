@@ -19,7 +19,8 @@ use myriad::atlas::{
     AtlasEntry,
 };
 use myriad::explorations::{
-    count_by_state, load_exploration_file, render_claims, render_map, Exploration,
+    count_by_state, load_exploration_file, load_exploration_text, render_claims, render_map,
+    Exploration,
 };
 use myriad::fork::fork_skeleton;
 use myriad::pytext::PText;
@@ -274,6 +275,24 @@ fn a_title_holding_a_line_break_is_named() {
             vec!["field title holds a newline or a carriage return".to_string()]
         );
     }
+}
+
+#[test]
+fn a_heading_holding_a_surrogate_and_a_line_break_draws_the_surrogate_defect() {
+    let text = "{\"question\": \"\\ud800x\\n\", \"branches\": []}";
+    let (found, defects) = load_exploration_text(text);
+    assert!(found.is_none());
+    assert_eq!(
+        defects,
+        vec!["field question holds an unpaired surrogate".to_string()]
+    );
+    let text = "{\"title\": \"\\ud800x\\n\", \"entries\": []}";
+    let (found, defects) = load_atlas_text(text);
+    assert!(found.is_none());
+    assert_eq!(
+        defects,
+        vec!["field title holds an unpaired surrogate".to_string()]
+    );
 }
 
 #[test]
