@@ -1278,3 +1278,19 @@ The record and the pins of the fold. The fold stands proven by a record that loa
 ### The Round 41 documentation repairs
 
 No documentation repair stands in the round.
+
+## Round 42 obligations, full form
+
+The forty-second round of the perfection programme. The heading text check of the loaders stands folded into one home in the explorations module, and the fold stands proven by its record rather than claimed. No new command and no new reading stands in the round, and no repair amendment stands in the round, and no fold of the documentation kind stands in the round.
+
+### MY-85
+
+The heading text check of the loaders stands in one home. The construction that checks a document's heading field, matching on the field's presence and on its text and drawing the one defect of each failure in the field's own name, the missing field, the wrong type, the empty text, the unpaired surrogate, and the line break, stands duplicated at exactly two seats in the shipped tree, in load_exploration_data in the explorations module over the question field and in load_atlas_data in the atlas module over the title field, each seat standing at the head of its loader as the first check the loader runs on the document's fields. The construction stands seated as one function in the explorations module, in the form the design record of the round persists, taking the document, the field's name, and the defects, and returning the field's text or no value with the one defect standing drawn, and each of the two loaders calls it at the seat its copy stood at. No line, figure, defect, or refusal of any loader or reading moves. The two homes the construction stands in are the price of the duplication stated in the open, and any correction to the check stands owed at two seats until the fold lands.
+
+### MY-86
+
+The record and the pins of the fold. The fold stands proven by a record that loads through each of the two loaders in the shipped form of the library and in its restated form over the inputs the record names, a document whose heading field stands missing, a document whose heading field holds a value of the wrong type, a document whose heading field stands empty, a document whose heading field holds an unpaired surrogate, a document whose heading field holds a line break, a document whose heading field holds an unpaired surrogate and a line break together, and a sound document of the loader's own kind, and finds the defects and the rendering of the loaded value equal at every seat, the record standing executed at the design desk and re-executed whole at the warm-up of the build. Two pins stand added, the first in the explorations tests holding the read of an exploration whose question holds a line break, in its newline form and its carriage return form, drawing no value and the one defect alone, the seat standing held already by the two pins of the Round 2 repairs in their helper's form and this pin holding it in the literal form beside the question's other defect pins in the loader's own test file, the title seat of that shape standing held already by the standing pin of the atlas tests, and the second in the atlas tests holding the read of a document of each loader's kind whose heading field holds an unpaired surrogate and a line break together, each drawing no value and the surrogate defect alone, the order of the checks standing held at no seat of either loader. Six cuts of the construction stand named in the design record of the round as its mutation family, each cut standing executed at the design desk over the shipped form as the round's mutation record and computed pin by pin over the restated form, the computed falls standing charged to the closure of the round as first executions.
+
+### The Round 42 documentation repairs
+
+No documentation repair stands in the round.

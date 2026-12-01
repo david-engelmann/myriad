@@ -439,6 +439,47 @@ fn structural_defects(records: &[BranchRecord]) -> Vec<String> {
     defects
 }
 
+/// Check a document's heading field, the one heading
+/// check the loaders share.
+///
+/// The check matches on the field's presence and then
+/// on its text, and each failure draws the one defect
+/// the loaders state for that failure in the field's
+/// own name, the missing field, the wrong type, the
+/// empty text, the unpaired surrogate, and the line
+/// break, so a document whose heading field fails in
+/// the same way draws the same word at every loader.
+pub(crate) fn check_heading_text(
+    data: &JsonValue,
+    name: &str,
+    defects: &mut Vec<String>,
+) -> Option<PText> {
+    match data.get(name) {
+        None => {
+            defects.push(format!("missing field {name}"));
+            None
+        }
+        Some(JsonValue::Str(text)) => {
+            if text.is_empty() {
+                defects.push(format!("field {name} is empty"));
+                None
+            } else if text.holds_unpaired_surrogate() {
+                defects.push(format!("field {name} holds an unpaired surrogate"));
+                None
+            } else if text.holds_line_break() {
+                defects.push(format!("field {name} holds a newline or a carriage return"));
+                None
+            } else {
+                Some(text.clone())
+            }
+        }
+        Some(_) => {
+            defects.push(format!("field {name} has the wrong type"));
+            None
+        }
+    }
+}
+
 /// Load an exploration from parsed JSON data.
 ///
 /// The Python loaders share this path between the text and
@@ -450,30 +491,7 @@ pub fn load_exploration_data(data: &JsonValue) -> (Option<Exploration>, Vec<Stri
         return (None, vec!["input is not a JSON object".to_string()]);
     }
     let mut defects: Vec<String> = Vec::new();
-    let question = match data.get("question") {
-        None => {
-            defects.push("missing field question".to_string());
-            None
-        }
-        Some(JsonValue::Str(text)) => {
-            if text.is_empty() {
-                defects.push("field question is empty".to_string());
-                None
-            } else if text.holds_unpaired_surrogate() {
-                defects.push("field question holds an unpaired surrogate".to_string());
-                None
-            } else if text.holds_line_break() {
-                defects.push("field question holds a newline or a carriage return".to_string());
-                None
-            } else {
-                Some(text.clone())
-            }
-        }
-        Some(_) => {
-            defects.push("field question has the wrong type".to_string());
-            None
-        }
-    };
+    let question = check_heading_text(data, "question", &mut defects);
     let mut records: Vec<BranchRecord> = Vec::new();
     match data.get("branches") {
         None => {

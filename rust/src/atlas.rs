@@ -33,9 +33,9 @@ use std::collections::{HashMap, HashSet};
 use std::path::Path;
 
 use crate::explorations::{
-    add_counts, count_by_state, format_counts, load_exploration_data, read_file_text,
-    refuse_exploration_fields, refuse_field, refuse_line_break, refuse_surrogate, Branch, Counts,
-    Exploration, State,
+    add_counts, check_heading_text, count_by_state, format_counts, load_exploration_data,
+    read_file_text, refuse_exploration_fields, refuse_field, refuse_line_break, refuse_surrogate,
+    Branch, Counts, Exploration, State,
 };
 use crate::json::{parse_json, JsonValue};
 use crate::pytext::PText;
@@ -157,30 +157,7 @@ fn load_atlas_data(data: &JsonValue) -> (Option<Atlas>, Vec<String>) {
         return (None, vec!["input is not a JSON object".to_string()]);
     }
     let mut defects: Vec<String> = Vec::new();
-    let title = match data.get("title") {
-        None => {
-            defects.push("missing field title".to_string());
-            None
-        }
-        Some(JsonValue::Str(text)) => {
-            if text.is_empty() {
-                defects.push("field title is empty".to_string());
-                None
-            } else if text.holds_unpaired_surrogate() {
-                defects.push("field title holds an unpaired surrogate".to_string());
-                None
-            } else if text.holds_line_break() {
-                defects.push("field title holds a newline or a carriage return".to_string());
-                None
-            } else {
-                Some(text.clone())
-            }
-        }
-        Some(_) => {
-            defects.push("field title has the wrong type".to_string());
-            None
-        }
-    };
+    let title = check_heading_text(data, "title", &mut defects);
     let mut entries: Vec<AtlasEntry> = Vec::new();
     let mut labels: Vec<Option<PText>> = Vec::new();
     match data.get("entries") {

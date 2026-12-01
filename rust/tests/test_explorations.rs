@@ -159,6 +159,17 @@ fn a_question_holding_an_unpaired_surrogate_is_named() {
 }
 
 #[test]
+fn a_question_holding_a_line_break_is_named() {
+    for question in ["two\nlines", "two\rlines"] {
+        let data = exploration_obj(&[], &[("question", jstr(question))], &[]);
+        assert_eq!(
+            defects_of(&data),
+            vec!["field question holds a newline or a carriage return".to_string()]
+        );
+    }
+}
+
+#[test]
 fn branches_defects_are_named() {
     assert_eq!(
         defects_of("{\"question\": \"q\"}"),
