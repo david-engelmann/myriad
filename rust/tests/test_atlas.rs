@@ -388,6 +388,17 @@ fn a_label_holding_a_line_break_is_named_by_index_only() {
 }
 
 #[test]
+fn a_label_holding_a_surrogate_and_a_line_break_draws_the_surrogate_defect() {
+    let text = "{\"title\": \"t\", \"entries\": [{\"label\": \"\\ud800x\\n\", \
+        \"exploration\": {\"question\": \"q\", \"branches\": [{\"id\": \"a\", \
+        \"parent\": null, \"prompt\": \"p\", \"state\": \"open\"}]}}]}";
+    assert_eq!(
+        atlas_defects_of(text),
+        vec!["entry 0 field label holds an unpaired surrogate".to_string()]
+    );
+}
+
+#[test]
 fn a_missing_exploration_is_named_under_the_clean_label() {
     let data = atlas_text(jstr("t"), &[jobj(&[("label", jstr("ferry"))])]);
     assert_eq!(
