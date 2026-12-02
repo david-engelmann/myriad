@@ -33,9 +33,9 @@ use std::collections::{HashMap, HashSet};
 use std::path::Path;
 
 use crate::explorations::{
-    add_counts, check_heading_text, count_by_state, format_counts, load_exploration_data,
-    read_file_text, refuse_exploration_fields, refuse_field, refuse_line_break, refuse_surrogate,
-    Branch, Counts, Exploration, State,
+    add_counts, check_entry_text, check_heading_text, count_by_state, format_counts,
+    load_exploration_data, read_file_text, refuse_exploration_fields, refuse_field,
+    refuse_line_break, refuse_surrogate, Branch, Counts, Exploration, State,
 };
 use crate::json::{parse_json, JsonValue};
 use crate::pytext::PText;
@@ -66,40 +66,6 @@ pub struct Lineage {
     pub atlases: Vec<Atlas>,
 }
 
-fn check_label(entry: &JsonValue, index: usize, defects: &mut Vec<String>) -> Option<PText> {
-    let value = match entry.get("label") {
-        None => {
-            defects.push(format!("entry {index} is missing field label"));
-            return None;
-        }
-        Some(value) => value,
-    };
-    let text = match value {
-        JsonValue::Str(text) => text,
-        _ => {
-            defects.push(format!("entry {index} field label has the wrong type"));
-            return None;
-        }
-    };
-    if text.is_empty() {
-        defects.push(format!("entry {index} field label is empty"));
-        return None;
-    }
-    if text.holds_unpaired_surrogate() {
-        defects.push(format!(
-            "entry {index} field label holds an unpaired surrogate"
-        ));
-        return None;
-    }
-    if text.holds_line_break() {
-        defects.push(format!(
-            "entry {index} field label holds a newline or a carriage return"
-        ));
-        return None;
-    }
-    Some(text.clone())
-}
-
 fn load_entry(
     entry: &JsonValue,
     index: usize,
@@ -109,7 +75,7 @@ fn load_entry(
         defects.push(format!("entry {index} is not an object"));
         return (None, None);
     }
-    let label = check_label(entry, index, defects);
+    let label = check_entry_text(entry, index, "entry", "label", defects, true, true);
     let prefix = match &label {
         Some(label) => format!("entry {label}"),
         None => format!("entry {index}"),
