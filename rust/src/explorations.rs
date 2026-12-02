@@ -109,9 +109,24 @@ enum Outcome {
     Cycle,
 }
 
-fn check_branch_text(
+/// Check an entry's text field, the one entry text
+/// check the loaders share.
+///
+/// The check matches on the field's presence and then
+/// on its text, and each failure draws the one defect
+/// the loaders state for that failure in the voice of
+/// the entry's own list, at the entry's index, and in
+/// the field's own name, the missing field, standing
+/// drawn at the seats that require the field, the
+/// wrong type, the empty text, the unpaired surrogate,
+/// and the line break, the line break standing read at
+/// the seats whose field stands rendered, so an entry
+/// field that fails in the same way draws the same
+/// word at every seat that reads it.
+pub(crate) fn check_entry_text(
     entry: &JsonValue,
     index: usize,
+    voice: &str,
     name: &str,
     defects: &mut Vec<String>,
     required: bool,
@@ -120,7 +135,7 @@ fn check_branch_text(
     let value = match entry.get(name) {
         None => {
             if required {
-                defects.push(format!("branch {index} is missing field {name}"));
+                defects.push(format!("{voice} {index} is missing field {name}"));
             }
             return None;
         }
@@ -129,23 +144,23 @@ fn check_branch_text(
     let text = match value {
         JsonValue::Str(text) => text,
         _ => {
-            defects.push(format!("branch {index} field {name} has the wrong type"));
+            defects.push(format!("{voice} {index} field {name} has the wrong type"));
             return None;
         }
     };
     if text.is_empty() {
-        defects.push(format!("branch {index} field {name} is empty"));
+        defects.push(format!("{voice} {index} field {name} is empty"));
         return None;
     }
     if text.holds_unpaired_surrogate() {
         defects.push(format!(
-            "branch {index} field {name} holds an unpaired surrogate"
+            "{voice} {index} field {name} holds an unpaired surrogate"
         ));
         return None;
     }
     if rendered && text.holds_line_break() {
         defects.push(format!(
-            "branch {index} field {name} holds a newline or a carriage return"
+            "{voice} {index} field {name} holds a newline or a carriage return"
         ));
         return None;
     }
@@ -165,7 +180,7 @@ fn load_branch(entry: &JsonValue, index: usize, defects: &mut Vec<String>) -> Br
         };
     }
     let before = defects.len();
-    let id = check_branch_text(entry, index, "id", defects, true, true);
+    let id = check_entry_text(entry, index, "branch", "id", defects, true, true);
     let mut parent: Option<PText> = None;
     let mut parent_seen = false;
     match entry.get("parent") {
@@ -176,14 +191,14 @@ fn load_branch(entry: &JsonValue, index: usize, defects: &mut Vec<String>) -> Br
             parent_seen = true;
         }
         Some(JsonValue::Str(_)) => {
-            parent = check_branch_text(entry, index, "parent", defects, true, true);
+            parent = check_entry_text(entry, index, "branch", "parent", defects, true, true);
             parent_seen = parent.is_some();
         }
         Some(_) => {
             defects.push(format!("branch {index} field parent has the wrong type"));
         }
     }
-    let prompt = check_branch_text(entry, index, "prompt", defects, true, true);
+    let prompt = check_entry_text(entry, index, "branch", "prompt", defects, true, true);
     let mut state: Option<State> = None;
     match entry.get("state") {
         None => {
@@ -199,9 +214,9 @@ fn load_branch(entry: &JsonValue, index: usize, defects: &mut Vec<String>) -> Br
             defects.push(format!("branch {index} field state has the wrong type"));
         }
     }
-    let claim = check_branch_text(entry, index, "claim", defects, false, true);
-    let finding = check_branch_text(entry, index, "finding", defects, false, true);
-    let reason = check_branch_text(entry, index, "reason", defects, false, true);
+    let claim = check_entry_text(entry, index, "branch", "claim", defects, false, true);
+    let finding = check_entry_text(entry, index, "branch", "finding", defects, false, true);
+    let reason = check_entry_text(entry, index, "branch", "reason", defects, false, true);
     if state == Some(State::Taken) {
         if entry.get("finding").is_none() {
             defects.push(format!("branch {index} is missing field finding"));
