@@ -266,7 +266,15 @@ finish, actual usage 18400 against a last projection of 779294.117647, inside th
 
 ## Reusable GitHub Action (`action.yml`)
 
-`myriad` ships a root composite `action.yml` so any workflow can install `myriad` onto `PATH` and run a check or reading in two lines of YAML.
+`myriad` ships a root composite `action.yml` so any workflow can install `myriad` onto `PATH` and run a check or reading in two lines of YAML. Use `@main` (or a full commit SHA when fixed pinning is required) with `version` set to `source` on a runner with `rustc` and `cargo` on `PATH` today, or pin `@v0.2.0` once the prebuilt release tag is cut.
+
+```yaml
+- uses: david-engelmann/myriad@main
+  with:
+    version: source
+    command: check
+    target-path: examples/winter-ferry.json
+```
 
 ```yaml
 - uses: david-engelmann/myriad@v0.2.0

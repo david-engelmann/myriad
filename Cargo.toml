@@ -6,7 +6,7 @@ rust-version = "1.87"
 description = "Myriad is a Rust library and command line tool that reads logs of branching investigations of a question, single investigations, sets of them, and chains of them logged over time, and prints readings over them."
 license = "MIT"
 repository = "https://github.com/david-engelmann/myriad"
-homepage = "https://github.com/david-engelmann/myriad"
+homepage = "https://david-engelmann.github.io/myriad/"
 documentation = "https://docs.rs/myriad-atlas"
 readme = "README.md"
 keywords = ["cli", "investigation", "research", "decision-tree", "agents"]
@@ -44,6 +44,10 @@ path = "rust/src/main.rs"
 [[bin]]
 name = "codepoint_scan"
 path = "rust/src/bin/codepoint_scan.rs"
+
+[[example]]
+name = "quickstart"
+path = "rust/examples/quickstart.rs"
 
 # The integration tests live beside the library under rust/tests,
 # outside the root level tests directory cargo discovers, so each

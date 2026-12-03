@@ -4,7 +4,29 @@ Myriad is a Rust library and command line tool that reads logs of branching inve
 
 ## Installation
 
-### Prebuilt binary (Linux and macOS)
+### Install or build from source (works today on Rust `1.87` or newer)
+
+Install directly from GitHub with Cargo, or clone the repository to run the bundled fixtures, golden verifier, and Rust library quickstart.
+
+```sh
+cargo install --git https://github.com/david-engelmann/myriad --bin myriad --locked
+```
+
+```sh
+git clone https://github.com/david-engelmann/myriad.git
+cd myriad
+cargo install --path . --bin myriad --locked
+export PATH="${CARGO_INSTALL_ROOT:-${CARGO_HOME:-$HOME/.cargo}}/bin:$PATH"
+cargo build --release --locked --bin myriad
+cargo run --quiet --example quickstart
+bash examples/verify.sh
+```
+
+### Prebuilt binary and Cargo Binstall (`v0.2.0` release channel)
+
+By default `cargo install` places the binary in `~/.cargo/bin` (or `$CARGO_HOME/bin`, or `<DIR>/bin` when `--root` or `CARGO_INSTALL_ROOT` is set). The `install.sh` script activates once the `v0.2.0` GitHub Release is published with its binary archives, and `cargo binstall` activates once `v0.2.0` is released and published to crates.io.
+
+On Linux and macOS in a POSIX shell (`sh`, `bash`, or `zsh`), run the release installer.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/david-engelmann/myriad/main/install.sh | sh
@@ -13,20 +35,8 @@ export PATH="$HOME/.local/bin:$PATH"
 
 Pass `--to <DIR>` to install somewhere other than `$HOME/.local/bin`, and ensure the destination directory stands on `PATH`.
 
-### Cargo Binstall
-
 ```sh
 cargo binstall myriad-atlas
-```
-
-### Build from source
-
-Note that `myriad` requires **Rust `1.87` or newer** (CI runs on `1.91.1`).
-
-```sh
-git clone https://github.com/david-engelmann/myriad.git
-cd myriad
-cargo install --path . --bin myriad --locked
 ```
 
 ## 60-Second Walkthrough

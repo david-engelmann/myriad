@@ -29,20 +29,31 @@ fn binary() -> &'static str {
 /// atomically across Linux, macOS, and Windows so no sibling child
 /// process spawned concurrently can inherit the reader end and keep the
 /// pipe alive.
+// On macOS (xnu), std::io::pipe uses pipe() + fcntl(FD_CLOEXEC) rather than an
+// atomic pipe2(O_CLOEXEC), so a sibling test thread calling Command::spawn
+// during that window can inherit the reader descriptor and keep the closed pipe
+// alive. Guarding pipe creation+drop and child spawn prevents cross-thread FD
+// inheritance while allowing child execution and .wait() to run in parallel.
+static PIPE_SPAWN_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+
 fn closed_pipe() -> Stdio {
+    let _guard = PIPE_SPAWN_LOCK.lock().unwrap_or_else(|e| e.into_inner());
     let (reader, writer) = std::io::pipe().expect("a closed pipe");
     drop(reader);
     Stdio::from(writer)
 }
 
 fn exit_code(args: &[&str], dir: &Path, stdout: Stdio, stderr: Stdio) -> i32 {
-    let mut child = Command::new(binary())
-        .args(args)
-        .current_dir(dir)
-        .stdout(stdout)
-        .stderr(stderr)
-        .spawn()
-        .expect("the binary starts");
+    let mut child = {
+        let _guard = PIPE_SPAWN_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        Command::new(binary())
+            .args(args)
+            .current_dir(dir)
+            .stdout(stdout)
+            .stderr(stderr)
+            .spawn()
+            .expect("the binary starts")
+    };
     child
         .wait()
         .expect("the binary exits")
@@ -51,13 +62,16 @@ fn exit_code(args: &[&str], dir: &Path, stdout: Stdio, stderr: Stdio) -> i32 {
 }
 
 fn run_captured(args: &[&str], dir: &Path) -> (i32, String, String) {
-    let mut child = Command::new(binary())
-        .args(args)
-        .current_dir(dir)
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
-        .spawn()
-        .expect("the binary starts");
+    let mut child = {
+        let _guard = PIPE_SPAWN_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+        Command::new(binary())
+            .args(args)
+            .current_dir(dir)
+            .stdout(Stdio::piped())
+            .stderr(Stdio::piped())
+            .spawn()
+            .expect("the binary starts")
+    };
     let mut out = String::new();
     let mut err = String::new();
     child
