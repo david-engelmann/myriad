@@ -18,13 +18,17 @@ Myriad is a Rust library and command line tool that reads logs of branching inve
 
 | Document | What it covers |
 | --- | --- |
+| [THESIS.md](thesis.md) | Architectural thesis for deterministic multi-agent orchestration and the Spectacle Line |
 | [GUIDE.md](guide.md) | Installation, 60-second walkthrough, categorized command matrix, and multi-agent pipeline recipes |
 | [COOKBOOK.md](cookbook.md) | Five-stage closed-loop Spectacle pipeline (`myriad` -> `grandjury` -> `deadheat` -> `stickler` -> `paceghost`), reusable GitHub Action, and `man` page |
 | [ARCHITECTURE.md](architecture.md) | Four-stage processing pipeline, module map, deterministic set algebra, and input fencing |
 | [COMPARISON.md](comparison.md) | Spectacle Line 5-tool boundary matrix and comparison against cloud eval SaaS and scripts |
 | [PERFORMANCE.md](performance.md) | Measured release binary size, sub-100ms benchmark latencies, and parser memory bounds |
 | [FAQ.md](faq.md) | Scope boundaries, exit codes (`0`, `1`, `2`, `120`), determinism, and troubleshooting |
+| [DEMO.md](demo.md) | How the terminal demo is recorded from real `myriad` runs and rendered as a GIF |
 | [FORMATS.md](formats.md) | Normative version 1 JSON and text input schemas, field rules, and minimal examples |
+| [examples/README.md](https://github.com/david-engelmann/myriad/blob/main/examples/README.md) | Tour of the synthetic example fixtures, golden outputs, and `examples/verify.sh` |
+| [rust/examples/quickstart.rs](https://github.com/david-engelmann/myriad/blob/main/rust/examples/quickstart.rs) | Runnable in-memory Rust library quickstart (`cargo run --example quickstart`) |
 | [schemas/](https://github.com/david-engelmann/myriad/tree/main/schemas) | Draft 2020-12 JSON Schema definitions (`*.schema.json`) for IDE autocomplete and CI validation |
 | [completions/](https://github.com/david-engelmann/myriad/tree/main/completions) | Ready-to-source `bash`, `zsh`, `fish`, and `PowerShell` tab-completion scripts |
 | [man/myriad.1](https://github.com/david-engelmann/myriad/blob/main/man/myriad.1) | Offline `man(1)` manual page covering synopsis, commands, exit codes, and examples |

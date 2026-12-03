@@ -1,24 +1,32 @@
 # Myriad User Guide
 
-Myriad reads structured logs of branching investigations (`explorations`), collections of investigations (`atlases`), and chronological sequences of collections (`lineages`), printing twenty-one deterministic views over open questions, settled findings, ruled-out dead ends, and agent `dibs` claims.
+Myriad is a Rust library and command line tool that reads logs of branching investigations of a question, single investigations, sets of them, and chains of them logged over time, and prints readings over them.
 
 ## Installation
 
-### Build from source
+### Install or build from source (works today on Rust `1.87` or newer)
 
-Building from a clone is the install path that works today. It needs **Rust `1.87` or newer** (CI runs on `1.91.1`).
+Install directly from GitHub with Cargo, or clone the repository to run the bundled fixtures, golden verifier, and Rust library quickstart.
+
+```sh
+cargo install --git https://github.com/david-engelmann/myriad --bin myriad --locked
+```
 
 ```sh
 git clone https://github.com/david-engelmann/myriad.git
 cd myriad
 cargo install --path . --bin myriad --locked
+export PATH="${CARGO_INSTALL_ROOT:-${CARGO_HOME:-$HOME/.cargo}}/bin:$PATH"
+cargo build --release --locked --bin myriad
+cargo run --quiet --example quickstart
+bash examples/verify.sh
 ```
 
-By default this puts `myriad` in `~/.cargo/bin` (or `$CARGO_HOME/bin`, or the `bin` folder under the `--root` or `CARGO_INSTALL_ROOT` directory when one is set). To try it without installing, run `cargo build --release` and call `./target/release/myriad` from the clone.
+### Prebuilt binary and Cargo Binstall (`v0.2.0` release channel)
 
-### Prebuilt binary and Cargo Binstall (after the v0.2.0 release and publish)
+By default `cargo install` places the binary in `~/.cargo/bin` (or `$CARGO_HOME/bin`, or `<DIR>/bin` when `--root` or `CARGO_INSTALL_ROOT` is set). The `install.sh` script activates once the `v0.2.0` GitHub Release is published with its binary archives, and `cargo binstall` activates once `v0.2.0` is released and published to crates.io.
 
-The installer script and the `cargo binstall` metadata both fetch release archives. The only published release so far is `v0.1.0`, which carries no binary archives, and the `myriad-atlas` package is not on crates.io yet. The installer starts working once `v0.2.0` is released with its archives, and `cargo binstall myriad-atlas` once that release is out and the package is also published to crates.io, since Binstall reads the package metadata from the registry.
+On Linux and macOS in a POSIX shell (`sh`, `bash`, or `zsh`), run the release installer.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/david-engelmann/myriad/main/install.sh | sh

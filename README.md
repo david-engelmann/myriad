@@ -31,6 +31,7 @@ standing counts, atlases 3, entries 4, standing at every atlas 2, standing at th
 </p>
 
 <p align="center">
+  <a href="docs/THESIS.md">Thesis</a> ·
   <a href="docs/README.md">Docs</a> ·
   <a href="docs/GUIDE.md">Guide</a> ·
   <a href="docs/COOKBOOK.md">Cookbook</a> ·
@@ -38,6 +39,7 @@ standing counts, atlases 3, entries 4, standing at every atlas 2, standing at th
   <a href="FORMATS.md">Formats</a> · <a href="docs/COMPARISON.md">Comparison</a> ·
   <a href="docs/PERFORMANCE.md">Performance</a> ·
   <a href="docs/FAQ.md">FAQ</a> ·
+  <a href="docs/DEMO.md">Demo</a> ·
   <a href="schemas/">Schemas</a>
 </p>
 
@@ -49,9 +51,78 @@ standing counts, atlases 3, entries 4, standing at every atlas 2, standing at th
   </picture>
 </p>
 
+## Run it
+
+From a clone on Rust `1.87` or newer, build `myriad`, inspect branch state counts and `dibs` worker claims over a winter harbour exploration, run the in-memory Rust API example, and verify all 57 golden outputs.
+
+```sh
+git clone https://github.com/david-engelmann/myriad.git
+cd myriad
+cargo run --release --quiet --bin myriad -- claims examples/winter-ferry-claims.json
+cargo run --quiet --example quickstart
+bash examples/verify.sh
+```
+
+```text
+question, How does a small harbour town keep its ferry link alive through the winter
+claim boat crew, branches 3, open 2, taken 0, abandoned 1
+claim harbour office, branches 4, open 1, taken 3, abandoned 0
+claim tide watch, branches 3, open 0, taken 2, abandoned 1
+unclaimed, branches 16, open 13, taken 1, abandoned 2
+```
+
+<p align="center">
+  <img alt="myriad checking exploration branches, dibs claims, and seasonal atlas lineage" src="docs/media/money-shot.gif" width="840">
+</p>
+
+The animation is a recorded session of real `myriad` runs over the files under `examples/`. [docs/DEMO.md](docs/DEMO.md) shows how to record it again.
+
+## Scope and boundaries
+
+| Myriad does | Myriad does not |
+| --- | --- |
+| Map branching investigations into `open`, `taken`, and `abandoned` paths (`map`, `check`, `census`) | Declare a winner, rank answers, or tally votes (voting belongs to `grandjury` and duels to `deadheat`) |
+| Partition branches by `dibs` worker claims alongside the unclaimed frontier (`claims`) | Coordinate live locks, sockets, or distributed agent state over a network |
+| Diff successive exploration snapshots (`changelog`) and track persistence across atlas chains (`standing` to `fellows`) | Accept orphan parent links, cycles, or malformed labels silently, refusing invalid trees whole |
+| Compile with zero external runtime crate dependencies into a `774 KiB` standalone binary | Mutate any exploration, atlas, or lineage file on disk |
+
+## Related tools
+
+Myriad is the open-ended discovery atlas in the five-tool Spectacle Line. Read [docs/THESIS.md](docs/THESIS.md) for why mapping open problem spaces stands strictly separate from voting and dueling.
+
+| Tool | Role in the Spectacle Line |
+| --- | --- |
+| [grandjury](https://github.com/david-engelmann/grandjury) | Aggregates multi-model jury answers when a discrete question already has enumerated choices |
+| [deadheat](https://github.com/david-engelmann/deadheat) | Races two competing attempts at one task under an objective pass/fail verification suite |
+| [stickler](https://github.com/david-engelmann/stickler) | Gates Python unified diffs on six deterministic rules and arbitrates borderline verdicts |
+| [paceghost](https://github.com/david-engelmann/paceghost) | Projects mid-run token burn against standing ghosts and scores multi-day pace meets |
+
+## Documentation
+
+The full searchable handbook is published at [david-engelmann.github.io/myriad](https://david-engelmann.github.io/myriad/).
+
+| Document | What it covers |
+| --- | --- |
+| [docs/THESIS.md](docs/THESIS.md) | Why open-ended multi-agent discovery requires explicit branch topology and `dibs` claims |
+| [docs/README.md](docs/README.md) | The documentation map and zero-dependency design guarantees |
+| [docs/GUIDE.md](docs/GUIDE.md) | Installation, 60-second walkthrough, and the 21-command matrix |
+| [docs/COOKBOOK.md](docs/COOKBOOK.md) | Five-tool Spectacle pipeline and the reusable GitHub Action |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Graph validation (`DAG` + cycle detection), module map, and fencing |
+| [docs/COMPARISON.md](docs/COMPARISON.md) | Spectacle Line 5-tool boundary matrix (`135` commands total) |
+| [docs/PERFORMANCE.md](docs/PERFORMANCE.md) | Measured `774 KiB` zero-dependency binary and `96,191` branches/s throughput |
+| [docs/DEMO.md](docs/DEMO.md) | How the terminal demo is recorded and rendered |
+| [examples/README.md](examples/README.md) | Fixture tour, 57 golden checks, and `bash examples/verify.sh` |
+| [FORMATS.md](FORMATS.md) | Normative version 1 JSON schemas alongside Draft 2020-12 `schemas/` |
+| [CONTRACT.md](CONTRACT.md) | Behavioural specification and numbered round obligations |
+| [CHANGELOG.md](CHANGELOG.md) | Release history |
+
 ## Install
 
-Build from source with a current stable Rust toolchain. This is the install route that works today. The crate is edition 2021, needs Rust 1.87 or newer, and the gate tests on Rust 1.91.1, the toolchain the workflow pins.
+Build from source with a current stable Rust toolchain. The crate is edition 2021, and the gate tests on Rust 1.91.1, the toolchain the workflow pins.
+
+```sh
+cargo install --git https://github.com/david-engelmann/myriad --bin myriad --locked
+```
 
 ```sh
 git clone https://github.com/david-engelmann/myriad.git
@@ -61,7 +132,7 @@ cargo build --release
 
 The binary stands at target/release/myriad, and the library builds beside it.
 
-The prebuilt installer and `cargo binstall` routes below fetch release archives, and the only release so far is `v0.1.0`, which carries no archives, while the `myriad-atlas` package is not on crates.io yet. The installer works once `v0.2.0` is released with its archives, and `cargo binstall` once that release is out and the package is published.
+Prebuilt release binaries on Linux and macOS (`install.sh`) activate when the `v0.2.0` GitHub Release is tagged, and `cargo binstall` (`myriad-atlas`, minimum Rust `1.87`) activates once `v0.2.0` is also published to crates.io.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/david-engelmann/myriad/main/install.sh | sh
@@ -82,7 +153,7 @@ cargo binstall myriad-atlas
 
 ## Quickstart
 
-Run the standing reading over the example chain, the winter atlas, its spring successor, and the summer successor. This Quickstart runs the binary a source build leaves at ./target/release/myriad over the example files, so it stands in a checkout of the repo after the build from source of the Install section, and once a prebuilt release exists its binary on the path serves the same commands in their place.
+Run the standing reading over the example chain, the winter atlas, its spring successor, and the summer successor. This Quickstart runs the binary a source build leaves at ./target/release/myriad over the example files, so it stands in a checkout of the repo after the build from source of the Install section, the prebuilt installer of that section sufficing for the commands once the binary stands on the path in their place.
 
 ```sh
 ./target/release/myriad standing examples/winter-spring-summer-lineage.json
@@ -95,18 +166,6 @@ entry harbour lights, first stood at atlas 1, last stood at atlas 3, stands in 2
 entry ice report, first stood at atlas 2, last stood at atlas 2, stands in 1 atlases, does not stand at the close
 standing counts, atlases 3, entries 4, standing at every atlas 2, standing at the close 3
 ```
-
-Every example reading in the repo has a committed golden file. Run `bash examples/verify.sh` after the build to rerun all 57 and compare them byte for byte, and see [examples/README.md](examples/README.md) for the command behind each one.
-
-## Scope and boundaries
-
-| Myriad does | Myriad does not |
-| --- | --- |
-| Read recorded exploration, atlas and lineage JSON files and print readings over them | Run an investigation, call a model or make any network call |
-| Map open, taken and abandoned branches, with claims, findings and reasons | Rank branches, score answers or declare a winner |
-| Diff two atlases and read standings, arrivals, departures and returns across a chain | Poll a panel for an answer, which is [grandjury](https://github.com/david-engelmann/grandjury) |
-| Refuse a malformed file whole, listing every defect before any reading prints | Edit or rewrite the files it reads |
-| Print the same lines for the same file every time | Keep state between runs |
 
 ## Usage
 
@@ -595,18 +654,6 @@ atlas 2
 fellows counts, fellows 6, atlases 3, entries 4
 ```
 
-## Documentation
-
-| Where | What it covers |
-| --- | --- |
-| [docs/README.md](docs/README.md) | The documentation map |
-| [docs/GUIDE.md](docs/GUIDE.md) | Install routes, a walkthrough and every command |
-| [examples/README.md](examples/README.md) | Every example input, the command behind each golden file, and the recheck script |
-| [FORMATS.md](FORMATS.md) | The exploration, atlas and lineage input formats |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | The processing stages and module map |
-| [docs/FAQ.md](docs/FAQ.md) | Exit codes, the crate name and common questions |
-| [man/myriad.1](man/myriad.1) | The offline manual page |
-
 ## Status
 
 Seeded in October 2026. Setup has landed and Rounds 1 to 43 have closed, with all slices merged on main. Part of the Spectacle line in the 39 repo storefront perfection programme.
@@ -614,6 +661,13 @@ Seeded in October 2026. Setup has landed and Rounds 1 to 43 have closed, with al
 ## Programme status
 
 - Closed perfection rounds, 43 of 100. A round counts only when a full cycle of work, audit, review, red team, and approval has closed. Seeding and setup are not rounds.
+
+- The Rust port has landed. It carries the same behavior as the Python package it replaces, checked against the same goldens, and the Python tree stands removed from the repo.
+- Local gate, cargo test, cargo clippy --all-targets -- -D warnings, and cargo fmt --check, and the codepoint scan, cargo run --bin codepoint_scan. CI runs the same commands.
+
+<details>
+<summary>Verification and round closure ledger (Rounds 1 to 43)</summary>
+
 - Contract, SETUP-1 to SETUP-4 and MY-1 to MY-4 met. MY-1 to MY-4 stand in full form in CONTRACT.md with the Round 1 repair amendments, and Round 1 closed on the merged slice 2 after three reviews, a repair pass, and an approving re-review.
 - Contract, MY-5 and MY-6 met. They stand in full form in CONTRACT.md with the Round 2 repair amendments, and Round 2 closed on the merged slice 3 after three reviews, two repair passes, and two re-reviews, the second approving with no findings.
 - Contract, MY-7 and MY-8 met. They stand in full form in CONTRACT.md with the Round 3 repair amendments, and Round 3 closed on the merged slice 4 after three reviews, a repair pass, and an approving re-review.
@@ -697,11 +751,11 @@ Seeded in October 2026. Setup has landed and Rounds 1 to 43 have closed, with al
 - Slice 7 has landed. It carries the atlas lineage that reads a chain of atlases as the changelogs of its steps composed and closes a longer chain with the summed counts of its steps, with the winter atlas, its spring successor, and the summer successor and their golden lineage under examples.
 - Slice 6 has landed. It carries the atlas changelog that reads two atlases against each other and names the entries and branches that arrived, departed, or changed between them, with the winter atlas and its stated successor and their golden changelog under examples.
 - Slice 5 has landed. It carries the atlas index that reads one atlas as a table of contents, one line for each entry carrying its label, its question, and the counts of its exploration alone, standing between the title line and the atlas counts line of the atlas rendering, with the golden index of the winter atlas under examples.
-- The Rust port has landed. It carries the same behavior as the Python package it replaces, checked against the same goldens, and the Python tree stands removed from the repo.
 - Slice 4 has landed. It carries the atlas loader that loads a file of labelled explorations only whole and names the entry standing behind every defect, and the atlas rendering that walks the entries in file order with each section holding the map and the claim lines of its exploration and the closing counts read over the union of every entry, with a synthetic example atlas of three explorations of differing shapes and its golden rendering under examples.
 - Slice 3 has landed. It carries the dibs claim on a branch and the claims listing that groups the branches under the fork that claimed them, and the territory census that reads the map back by state, with a second synthetic example exploration carrying claims on ten of its 26 branches and its golden map, listing, and census under examples.
 - Slice 2 has landed. It carries the exploration loader that names every malformed field and the structural defects of the tree, the explorable map with its counts read from the tree, the fork helper that builds an open skeleton from a list of prompts, and the map and check commands, with one synthetic example exploration of 26 branches and its golden map under examples. The first slice forks one question into tens of branches, and no branch declares a winner, because a map is not a vote.
-- Local gate, cargo test, cargo clippy --all-targets -- -D warnings, and cargo fmt --check, and the codepoint scan, cargo run --bin codepoint_scan. CI runs the same commands.
+
+</details>
 
 ## License
 

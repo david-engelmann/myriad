@@ -1,58 +1,35 @@
 # Examples
 
-Every file here is synthetic and written for this repo. Each JSON file is an input, and each text file is the exact output one myriad command prints for one of those inputs, committed so the readings can be checked byte for byte.
+Every file in this directory is synthetic and written for this repository. Each JSON file is an exploration, atlas, or temporal lineage input, and each `.txt` file is the exact deterministic output printed by `myriad`.
 
-## Run it
+## Verify every committed golden output
 
-From the root of a clone, build the binary and print the branch counts of the winter ferry investigation.
-
-```sh
-cargo build --release
-./target/release/myriad check examples/winter-ferry.json
-```
-
-```text
-branches 26
-open 16
-taken 6
-abandoned 4
-```
-
-Then rerun every committed reading and compare it with its golden file.
+Build the release binary from the root of a clone and run `examples/verify.sh` to check all fifty-seven committed golden outputs byte for byte.
 
 ```sh
+cargo build --release --bin myriad
 bash examples/verify.sh
 ```
 
 ```text
-ok   examples/winter-ferry-map.txt
-ok   examples/winter-ferry-claims-map.txt
-...
-ok   examples/winter-spring-summer-standings.txt
 57 checked, 0 failed
 ```
 
-The script exits 0 when every reading matches, 1 when any reading differs, and 2 when it finds no binary. Set `MYRIAD` to check a binary built somewhere else.
+The script exits with status `0` when all fifty-seven outputs match, status `1` when any output differs, and status `2` when an explicit `MYRIAD=/path/to/myriad` override is not executable or building `myriad` fails.
 
-## Inputs
+## Shipped inputs
 
-| File | Kind | What it holds |
+| File | Shape | What it holds |
 | --- | --- | --- |
-| [winter-ferry.json](winter-ferry.json) | exploration | How a small harbour town keeps its ferry link alive through the winter, 26 branches |
-| [winter-ferry-claims.json](winter-ferry-claims.json) | exploration | The same investigation with three worker claims marked on its branches |
-| [winter-atlas.json](winter-atlas.json) | atlas | Winter questions for a small harbour, 3 entries |
-| [spring-atlas.json](spring-atlas.json) | atlas | Spring questions for a small harbour, 3 entries |
-| [summer-atlas.json](summer-atlas.json) | atlas | Summer questions for a small harbour, 3 entries |
-| [winter-spring-summer-lineage.json](winter-spring-summer-lineage.json) | lineage | The three seasonal atlases as one chain of 3 loggings |
-| [radio-investigation-lineage.json](radio-investigation-lineage.json) | lineage | A harbour radio investigation logged 3 times |
-| [constructed-departures-lineage.json](constructed-departures-lineage.json) | lineage | A constructed chain of 3 loggings |
-| [generated-chain-lineage.json](generated-chain-lineage.json) | lineage | A generated harbour chain of 8 loggings |
+| [winter-ferry.json](winter-ferry.json) | exploration | Winter harbour ferry investigation across `26` branches (`16` open, `6` taken, `4` abandoned) |
+| [winter-ferry-claims.json](winter-ferry-claims.json) | exploration | The same harbour investigation carrying active `dibs` worker `claim` tags |
+| [winter-atlas.json](winter-atlas.json), [spring-atlas.json](spring-atlas.json), [summer-atlas.json](summer-atlas.json) | atlas | Seasonal multi-question harbour atlases (`3` entries each) |
+| [winter-spring-summer-lineage.json](winter-spring-summer-lineage.json) | lineage | Three seasonal atlases linked as one longitudinal chain |
+| [radio-investigation-lineage.json](radio-investigation-lineage.json) | lineage | Three-step harbour radio investigation chain |
+| [constructed-departures-lineage.json](constructed-departures-lineage.json) | lineage | Constructed three-logging chain exercising departure and presence classes |
+| [generated-chain-lineage.json](generated-chain-lineage.json) | lineage | Eight-logging harbour chain exercising all fourteen lineage readings |
 
-[FORMATS.md](../FORMATS.md) states the rules each kind of input follows.
-
-## Golden outputs
-
-The exploration and atlas readings each have their own golden file.
+## Golden output mapping
 
 | Golden file | Command |
 | --- | --- |
@@ -64,13 +41,4 @@ The exploration and atlas readings each have their own golden file.
 | [winter-atlas-index.txt](winter-atlas-index.txt) | `myriad index examples/winter-atlas.json` |
 | [winter-spring-changelog.txt](winter-spring-changelog.txt) | `myriad changelog examples/winter-atlas.json examples/spring-atlas.json` |
 
-The chain readings follow one naming rule. The file `<chain>-<command>.txt` is what `myriad <command> examples/<chain>-lineage.json` prints, so `winter-spring-summer-standing.txt` is the output of `myriad standing examples/winter-spring-summer-lineage.json`.
-
-| Chain | Commands with a golden file |
-| --- | --- |
-| `winter-spring-summer` | absence, arrivals, company, departures, fellows, lineage, matched, presence, returns, rosters, runs, sets, standing, standings |
-| `radio-investigation` | absence, arrivals, company, departures, fellows, matched, presence, returns, rosters, runs, sets, standing, standings |
-| `generated-chain` | absence, arrivals, company, departures, fellows, lineage, matched, presence, returns, rosters, runs, sets, standing, standings |
-| `constructed-departures` | company, departures, fellows, matched, presence, rosters, runs, sets, standings |
-
-The [guide](../docs/GUIDE.md) walks through what each command reads, and `myriad --help` lists them all.
+Each temporal lineage golden follows `<chain>-<command>.txt` for `myriad <command> examples/<chain>-lineage.json` across the fourteen lineage commands (`absence`, `arrivals`, `company`, `departures`, `fellows`, `lineage`, `matched`, `presence`, `returns`, `rosters`, `runs`, `sets`, `standing`, and `standings`). See [FORMATS.md](../FORMATS.md) for the normative version 1 schemas.
