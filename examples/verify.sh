@@ -10,20 +10,24 @@ if [ -n "${MYRIAD:-}" ]; then
   fi
 else
   target_dir="${CARGO_TARGET_DIR:-./target}"
-  if [ -x "$target_dir/release/myriad" ]; then
-    bin="$target_dir/release/myriad"
-  elif [ -x "$target_dir/release/myriad.exe" ]; then
-    bin="$target_dir/release/myriad.exe"
+  rel_dir="$target_dir/release"
+  if [ -n "${CARGO_BUILD_TARGET:-}" ]; then
+    rel_dir="$target_dir/$CARGO_BUILD_TARGET/release"
+  fi
+  if [ -x "$rel_dir/myriad" ]; then
+    bin="$rel_dir/myriad"
+  elif [ -x "$rel_dir/myriad.exe" ]; then
+    bin="$rel_dir/myriad.exe"
   elif command -v myriad >/dev/null 2>&1; then
     bin="$(command -v myriad)"
   else
     cargo build --release --locked --bin myriad || exit 2
-    if [ -x "$target_dir/release/myriad" ]; then
-      bin="$target_dir/release/myriad"
-    elif [ -x "$target_dir/release/myriad.exe" ]; then
-      bin="$target_dir/release/myriad.exe"
+    if [ -x "$rel_dir/myriad" ]; then
+      bin="$rel_dir/myriad"
+    elif [ -x "$rel_dir/myriad.exe" ]; then
+      bin="$rel_dir/myriad.exe"
     else
-      echo "no binary built at $target_dir/release/myriad" >&2
+      echo "no binary built at $rel_dir/myriad" >&2
       exit 2
     fi
   fi
@@ -62,4 +66,4 @@ for input in examples/*-lineage.json; do
 done
 
 echo "$checked checked, $failed failed"
-[ "$checked" -gt 0 ] && [ "$failed" -eq 0 ]
+[ "$checked" -eq 57 ] && [ "$failed" -eq 0 ]

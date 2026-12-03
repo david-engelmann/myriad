@@ -40,7 +40,7 @@ Parallel agent swarms routinely waste half their budget duplicating the exact sa
 
 Two complementary readings turn static exploration files into swarm coordination surfaces.
 
-1. **`myriad claims`** summarizes branch state distributions (`branches`, `open`, `taken`, and `abandoned`) per claimant alongside the `unclaimed` frontier so dispatchers can spot stalled workers or assign unclaimed branches without collisions.
+1. **`myriad claims`** summarizes branch state distributions (`branches`, `open`, `taken`, and `abandoned`) per claimant alongside the `unclaimed` frontier so operators can spot stalled workers or inspect the unclaimed frontier before coordinating branch assignments externally.
 2. **`myriad census`** groups `taken` findings and `abandoned` reasons under each claim (and `unclaimed`) while listing every remaining `open` branch prompt in one clear inventory.
 
 ## Longitudinal Epistemic Dynamics Across Atlases and Lineages
