@@ -262,6 +262,18 @@ fn a_prompt_holding_an_unpaired_surrogate_is_named() {
 }
 
 #[test]
+fn a_prompt_holding_a_surrogate_and_a_line_break_draws_the_surrogate_defect() {
+    let text = "{\"question\": \"q\", \"branches\": [{\"id\": \"a\", \"parent\": null, \
+         \"prompt\": \"\\ud800x\\n\", \"state\": \"open\"}]}";
+    let (found, defects) = load_exploration_text(text);
+    assert!(found.is_none());
+    assert_eq!(
+        defects,
+        vec!["branch 0 field prompt holds an unpaired surrogate".to_string()]
+    );
+}
+
+#[test]
 fn state_defects_are_named() {
     assert_eq!(
         defects_of(&plain(&[branch_obj(&[], &["state"])])),
