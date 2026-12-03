@@ -4,7 +4,21 @@ Myriad reads structured logs of branching investigations (`explorations`), colle
 
 ## Installation
 
-### Prebuilt binary (Linux and macOS)
+### Build from source
+
+Building from a clone is the install path that works today. It needs **Rust `1.87` or newer** (CI runs on `1.91.1`).
+
+```sh
+git clone https://github.com/david-engelmann/myriad.git
+cd myriad
+cargo install --path . --bin myriad --locked
+```
+
+By default this puts `myriad` in `~/.cargo/bin` (or `$CARGO_HOME/bin`, or the `bin` folder under the `--root` or `CARGO_INSTALL_ROOT` directory when one is set). To try it without installing, run `cargo build --release` and call `./target/release/myriad` from the clone.
+
+### Prebuilt binary and Cargo Binstall (after the v0.2.0 release and publish)
+
+The installer script and the `cargo binstall` metadata both fetch release archives. The only published release so far is `v0.1.0`, which carries no binary archives, and the `myriad-atlas` package is not on crates.io yet. The installer starts working once `v0.2.0` is released with its archives, and `cargo binstall myriad-atlas` once that release is out and the package is also published to crates.io, since Binstall reads the package metadata from the registry.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/david-engelmann/myriad/main/install.sh | sh
@@ -13,20 +27,8 @@ export PATH="$HOME/.local/bin:$PATH"
 
 Pass `--to <DIR>` to install somewhere other than `$HOME/.local/bin`, and ensure the destination directory stands on `PATH`.
 
-### Cargo Binstall
-
 ```sh
 cargo binstall myriad-atlas
-```
-
-### Build from source
-
-Note that `myriad` requires **Rust `1.87` or newer** (CI runs on `1.91.1`).
-
-```sh
-git clone https://github.com/david-engelmann/myriad.git
-cd myriad
-cargo install --path . --bin myriad --locked
 ```
 
 ## 60-Second Walkthrough
