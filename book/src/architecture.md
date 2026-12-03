@@ -33,5 +33,5 @@ Myriad models open-ended multi-agent discovery as immutable snapshots of branchi
 ## Determinism and Safety Invariants
 
 - **Survey, never a vote or duel.** `myriad` never ranks branches, averages confidence scores, or declares a winning agent. Settled branches (`taken`) and ruled-out branches (`abandoned`) stand side by side on the map so downstream synthesis sees the entire search frontier.
-- **Crate vs binary naming.** On crates.io the package is named `myriad-atlas` while the library crate (`use myriad::...`) and CLI binary (`myriad`) keep the `myriad` identifier.
+- **Crate vs binary naming.** The package is named `myriad-atlas` in `Cargo.toml` (not yet published to crates.io) while the library crate (`use myriad::...`) and CLI binary (`myriad`) keep the `myriad` identifier.
 - **Cross-platform parity.** `myriad` compiles and passes its test suite across Linux, macOS, and Windows, gating Unix terminal `ioctl` width queries behind `#[cfg(unix)]` with portable fallbacks everywhere else.
