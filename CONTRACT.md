@@ -59,7 +59,7 @@ The cli module provides a main function and a console script named myriad with t
 
 ## Line uniformity amendments
 
-This slice carries two amendments that keep this repo in line with the paceghost and corked Round 1 repairs. Each amendment names the obligation it amends, and every earlier text stays standing. Where an amendment and an earlier text disagree, the amendment governs.
+This slice carries two amendments that keep this repo in line with the paceghost and stickler Round 1 repairs. Each amendment names the obligation it amends, and every earlier text stays standing. Where an amendment and an earlier text disagree, the amendment governs.
 
 ### FIX-MY-1, amending SETUP-3
 
