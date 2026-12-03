@@ -132,10 +132,10 @@ cargo build --release
 
 The binary stands at target/release/myriad, and the library builds beside it.
 
-Prebuilt release binaries on Linux and macOS (`install.sh`) activate when the `v0.2.0` GitHub Release is tagged, and `cargo binstall` (`myriad-atlas`, minimum Rust `1.87`) activates once `v0.2.0` is also published to crates.io.
+Prebuilt `v0.2.0` release binaries on Linux and macOS install with `SHA256SUMS` verification via `install.sh`, and `cargo binstall` (`myriad-atlas`, minimum Rust `1.87`) activates once `v0.2.0` is also published to crates.io.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/david-engelmann/myriad/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/david-engelmann/myriad/main/install.sh | sh -s -- --version v0.2.0
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
