@@ -78,6 +78,24 @@ fn map_on_a_malformed_file_prints_defects_and_exits_one() {
 }
 
 #[test]
+fn map_prints_several_defects_in_their_load_order() {
+    let bad = "{\"question\": \"q\", \"branches\": [\
+        {\"id\": \"a\", \"parent\": \"ghost\", \"prompt\": \"p\", \"state\": \"open\"}, \
+        {\"id\": \"b\", \"parent\": \"phantom\", \"prompt\": \"p2\", \"state\": \"open\"}]}";
+    let path = write("cli-map-two-bad", bad);
+    let outcome = run_cli(&["map", &path]);
+    assert_eq!(outcome.code, 1);
+    assert_eq!(
+        stdout_text(&outcome),
+        printed(&[
+            "invalid exploration",
+            "defect branch a parent ghost does not exist",
+            "defect branch b parent phantom does not exist",
+        ])
+    );
+}
+
+#[test]
 fn check_on_a_malformed_file_prints_defects_and_exits_one() {
     let path = write("cli-check-bad", "{\"branches\": []}");
     let outcome = run_cli(&["check", &path]);
