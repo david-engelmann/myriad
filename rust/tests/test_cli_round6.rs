@@ -87,6 +87,23 @@ fn malformed_lineage_prints_invalid_lineage_and_its_defects() {
 }
 
 #[test]
+fn malformed_lineage_prints_several_defects_in_their_load_order() {
+    let member = jobj(&[("entries", jarr(&[]))]);
+    let text = lineage_text(&[atlas_text("One", "only", "Q"), member.clone(), member]);
+    let file = write_temp("r6cli-twobad", "lineage.json", &text);
+    let outcome = run_cli(&["lineage", &file.to_string_lossy()]);
+    assert_eq!(outcome.code, 1);
+    assert_eq!(
+        outcome.stdout,
+        strings(&[
+            "invalid lineage",
+            "defect atlas 1, missing field title",
+            "defect atlas 2, missing field title",
+        ])
+    );
+}
+
+#[test]
 fn a_chain_of_one_prints_the_fewer_than_two_defect() {
     let text = lineage_text(&[atlas_text("One", "only", "Q")]);
     let file = write_temp("r6cli-one", "lineage.json", &text);
