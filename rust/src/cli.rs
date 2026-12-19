@@ -1298,6 +1298,30 @@ fn load_lineage_arg(
     }
 }
 
+/// The outcome of a command whose file stands
+/// invalid, the one invalid outcome the exploration,
+/// atlas, and lineage commands share.
+///
+/// The outcome opens with the one heading line that
+/// names the file's kind, then walks the defects the
+/// load drew onto the page in the load's own order,
+/// one line to a defect, and it closes with the exit
+/// code standing at one and the error stream standing
+/// empty, so a file that fails in the same way prints
+/// the same page at every command that reads its
+/// kind.
+fn invalid_outcome(kind: &str, defects: &[String]) -> Outcome {
+    let mut stdout = vec![format!("invalid {kind}")];
+    for defect in defects {
+        stdout.push(format!("defect {defect}"));
+    }
+    Outcome {
+        stdout,
+        stderr: Vec::new(),
+        code: 1,
+    }
+}
+
 fn exploration_outcome(
     loaded: (Option<Exploration>, Vec<String>),
     render: fn(&Exploration) -> Result<Vec<String>, String>,
@@ -1309,17 +1333,7 @@ fn exploration_outcome(
             stderr: Vec::new(),
             code: 0,
         },
-        (None, defects) => {
-            let mut stdout = vec!["invalid exploration".to_string()];
-            for defect in &defects {
-                stdout.push(format!("defect {defect}"));
-            }
-            Outcome {
-                stdout,
-                stderr: Vec::new(),
-                code: 1,
-            }
-        }
+        (None, defects) => invalid_outcome("exploration", &defects),
     }
 }
 
@@ -1403,17 +1417,7 @@ fn run_command(
                     stderr: Vec::new(),
                     code: 0,
                 },
-                (None, defects) => {
-                    let mut stdout = vec!["invalid atlas".to_string()];
-                    for defect in &defects {
-                        stdout.push(format!("defect {defect}"));
-                    }
-                    Outcome {
-                        stdout,
-                        stderr: Vec::new(),
-                        code: 1,
-                    }
-                }
+                (None, defects) => invalid_outcome("atlas", &defects),
             }
         }
         "lineage" | "returns" | "standing" | "absence" | "arrivals" | "departures" | "matched"
@@ -1467,17 +1471,7 @@ fn run_command(
                     stderr: Vec::new(),
                     code: 0,
                 },
-                (None, defects) => {
-                    let mut stdout = vec!["invalid lineage".to_string()];
-                    for defect in &defects {
-                        stdout.push(format!("defect {defect}"));
-                    }
-                    Outcome {
-                        stdout,
-                        stderr: Vec::new(),
-                        code: 1,
-                    }
-                }
+                (None, defects) => invalid_outcome("lineage", &defects),
             }
         }
         _ => unreachable!("the choice check admits only the twenty-one commands"),
