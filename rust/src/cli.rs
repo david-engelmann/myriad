@@ -18,7 +18,7 @@ use crate::atlas::{
     load_atlas_text, load_lineage_text, render_absence, render_arrivals, render_atlas,
     render_changelog, render_company, render_departures, render_fellows, render_index,
     render_lineage, render_matched, render_presence, render_returns, render_rosters, render_runs,
-    render_sets, render_standing, render_standings, Atlas, Lineage,
+    render_sets, render_standing, render_standings,
 };
 use crate::explorations::{
     count_by_state, load_exploration_text, render_census, render_claims, render_map, Exploration,
@@ -1268,33 +1268,23 @@ fn run_level(
     LevelStep::Parsed(level)
 }
 
-fn load_exploration_arg(
+/// Load the file a command names through the reader
+/// the dispatch hands down, in the one home the three
+/// kinds share.
+///
+/// The reader's failure draws the one defect a file
+/// that cannot be read draws at every command, and
+/// the text the file holds stands handed to the text
+/// entry of the command's own loader, whose pair
+/// stands returned whole.
+fn load_arg<T>(
     path: &PText,
     read_file: &dyn Fn(&PText) -> Option<String>,
-) -> (Option<Exploration>, Vec<String>) {
+    load_text: fn(&str) -> (Option<T>, Vec<String>),
+) -> (Option<T>, Vec<String>) {
     match read_file(path) {
         None => (None, vec!["file cannot be read".to_string()]),
-        Some(text) => load_exploration_text(&text),
-    }
-}
-
-fn load_atlas_arg(
-    path: &PText,
-    read_file: &dyn Fn(&PText) -> Option<String>,
-) -> (Option<Atlas>, Vec<String>) {
-    match read_file(path) {
-        None => (None, vec!["file cannot be read".to_string()]),
-        Some(text) => load_atlas_text(&text),
-    }
-}
-
-fn load_lineage_arg(
-    path: &PText,
-    read_file: &dyn Fn(&PText) -> Option<String>,
-) -> (Option<Lineage>, Vec<String>) {
-    match read_file(path) {
-        None => (None, vec!["file cannot be read".to_string()]),
-        Some(text) => load_lineage_text(&text),
+        Some(text) => load_text(&text),
     }
 }
 
@@ -1349,8 +1339,8 @@ fn run_changelog(
     later_path: &PText,
     read_file: &dyn Fn(&PText) -> Option<String>,
 ) -> Outcome {
-    let (earlier, earlier_defects) = load_atlas_arg(earlier_path, read_file);
-    let (later, later_defects) = load_atlas_arg(later_path, read_file);
+    let (earlier, earlier_defects) = load_arg(earlier_path, read_file, load_atlas_text);
+    let (later, later_defects) = load_arg(later_path, read_file, load_atlas_text);
     match (earlier, later) {
         (Some(earlier), Some(later)) => Outcome {
             stdout: render_changelog(&earlier, &later)
@@ -1382,7 +1372,7 @@ fn run_command(
 ) -> Outcome {
     match command {
         "check" => {
-            let loaded = load_exploration_arg(file, read_file);
+            let loaded = load_arg(file, read_file, load_exploration_text);
             match loaded {
                 (Some(exploration), _) => {
                     let counts = count_by_state(&exploration);
@@ -1400,11 +1390,17 @@ fn run_command(
                 (None, defects) => exploration_outcome((None, defects), render_map),
             }
         }
-        "map" => exploration_outcome(load_exploration_arg(file, read_file), render_map),
-        "claims" => exploration_outcome(load_exploration_arg(file, read_file), render_claims),
-        "census" => exploration_outcome(load_exploration_arg(file, read_file), render_census),
+        "map" => exploration_outcome(load_arg(file, read_file, load_exploration_text), render_map),
+        "claims" => exploration_outcome(
+            load_arg(file, read_file, load_exploration_text),
+            render_claims,
+        ),
+        "census" => exploration_outcome(
+            load_arg(file, read_file, load_exploration_text),
+            render_census,
+        ),
         "atlas" | "index" => {
-            let loaded = load_atlas_arg(file, read_file);
+            let loaded = load_arg(file, read_file, load_atlas_text);
             match loaded {
                 (Some(atlas), _) => Outcome {
                     stdout: if command == "atlas" {
@@ -1422,7 +1418,7 @@ fn run_command(
         }
         "lineage" | "returns" | "standing" | "absence" | "arrivals" | "departures" | "matched"
         | "runs" | "presence" | "standings" | "company" | "sets" | "rosters" | "fellows" => {
-            let loaded = load_lineage_arg(file, read_file);
+            let loaded = load_arg(file, read_file, load_lineage_text);
             match loaded {
                 (Some(lineage), _) => Outcome {
                     stdout: if command == "lineage" {
