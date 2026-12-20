@@ -103,3 +103,15 @@ fn census_on_a_missing_file_exits_one_with_the_read_defect() {
         printed(&["invalid exploration", "defect file cannot be read",])
     );
 }
+
+#[test]
+fn claims_on_a_missing_file_prints_the_read_defect() {
+    let dir = temp_dir("cli2-claims-missing");
+    let path = dir.join("missing.json").to_string_lossy().into_owned();
+    let outcome = run_cli(&["claims", &path]);
+    assert_eq!(outcome.code, 1);
+    assert_eq!(
+        stdout_text(&outcome),
+        printed(&["invalid exploration", "defect file cannot be read",])
+    );
+}
