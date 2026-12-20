@@ -164,6 +164,17 @@ fn a_malformed_file_prints_what_the_lineage_command_prints() {
 }
 
 #[test]
+fn matched_on_a_missing_file_prints_the_read_defect() {
+    let missing = temp_dir("r13cli-unreadable").join("gone.json");
+    let outcome = run_cli(&["matched", &missing.to_string_lossy()]);
+    assert_eq!(outcome.code, 1);
+    assert_eq!(
+        outcome.stdout,
+        strings(&["invalid lineage", "defect file cannot be read"])
+    );
+}
+
+#[test]
 fn the_help_and_choices_name_matched() {
     let help = run_cli(&["--help"]);
     assert_eq!(help.code, 0);
