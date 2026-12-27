@@ -80,6 +80,24 @@ fn the_rosters_command_prints_the_golden_text_and_exits_zero() {
 }
 
 #[test]
+fn malformed_lineage_prints_invalid_lineage_and_its_defects() {
+    let member = jobj(&[("entries", jarr(&[]))]);
+    let text = lineage_text(&[atlas_text("One", &["only"]), member]);
+    let defects = {
+        let (found, defects) = myriad::atlas::load_lineage_text(&text);
+        assert!(found.is_none());
+        defects
+    };
+    let file = write_temp("r19cli-defects", "lineage.json", &text);
+    let outcome = run_cli(&["rosters", &file.to_string_lossy()]);
+    assert_eq!(outcome.code, 1);
+    let mut expected = vec!["invalid lineage".to_string()];
+    expected.extend(defects.iter().map(|defect| format!("defect {defect}")));
+    assert_eq!(outcome.stdout, expected);
+    assert_eq!(outcome.stdout[1], "defect atlas 1, missing field title");
+}
+
+#[test]
 fn a_malformed_file_prints_what_the_lineage_command_prints() {
     let member = jobj(&[("entries", jarr(&[]))]);
     let text = lineage_text(&[atlas_text("One", &["only"]), member]);
