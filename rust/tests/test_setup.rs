@@ -750,7 +750,13 @@ fn readme_reports_the_slice_five_standing() {
     // read built and in review while Round 48 was
     // built, until the Round 48 closure landed slice
     // 49 and the count returned to zero.
-    assert_eq!(text.matches("built and in review").count(), 0);
+    //
+    // It stands at one again as the named mechanical
+    // consequence of the slice 50 status line, which
+    // reads built and in review while Round 49 is
+    // built, until the Round 49 closure lands slice
+    // 50 and the count returns to zero.
+    assert_eq!(text.matches("built and in review").count(), 1);
     // The count stands at fifty, not forty nine, as a mechanical
     // consequence of the Round 48 closure. The slice 49 line
     // now also reads has landed, beside the port status
@@ -6024,6 +6030,46 @@ fn readme_reports_the_round_forty_eight_status() {
     // spend, as the Round 29 slice's second repair taught.
     let contract = read("CONTRACT.md");
     assert!(!contract.contains("### FIX-MY-18"));
+}
+
+#[test]
+fn readme_reports_the_round_forty_nine_status() {
+    let text = read("README.md");
+    let standing = "- Contract, MY-99 and MY-100 stand in full form in \
+        CONTRACT.md. Their standing is not claimed here, as Round 49 has \
+        not closed.";
+    assert!(carries_line(&text, standing));
+    let expected = "- Slice 50 is built and in review. It carries the \
+        first atlas pin of MY-99 for the lineage command in the sixth \
+        round's file, holding the page over the lineage whose first atlas \
+        carries no title in absolute form, and the several defects page of \
+        MY-99 held by one pin in each of the thirteen commands' own round \
+        files in absolute form, the thirteen commands of the lineage arm, \
+        returns, standing, absence, arrivals, departures, matched, runs, \
+        presence, standings, company, sets, rosters, and fellows, each \
+        over the lineage whose second and third atlases carry no title, \
+        with no line, figure, defect, or refusal of any command or reading \
+        moving, the guard record and the fourteen pins of MY-100, and no \
+        new command and no new reading and no repair amendment stands in \
+        the slice.";
+    assert!(carries_line(&text, expected));
+    assert!(text.contains("Closed perfection rounds, 48 of 100"));
+    // The number FIX-MY-18 stands unspent, as the Round 13
+    // section of the contract records. No repair amendment
+    // stands in the Round 49 section, and no negative stands
+    // for the free number FIX-MY-33, which a later round may
+    // spend, as the Round 29 slice's second repair taught.
+    let contract = read("CONTRACT.md");
+    assert!(!contract.contains("### FIX-MY-18"));
+}
+
+#[test]
+fn contract_carries_the_round_forty_nine_obligations() {
+    let text = read("CONTRACT.md");
+    for number in 99..=100 {
+        let heading = format!("### MY-{number}");
+        assert!(text.contains(&heading), "missing {heading}");
+    }
 }
 
 #[test]
